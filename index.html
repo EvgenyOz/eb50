@@ -122,7 +122,10 @@ body{margin:0;background:var(--bgc);color:var(--color-fg);font:16px/1.45 var(--f
 
 
 .top{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);align-items:center;justify-content:space-between;margin:0 0 var(--cds-gap-lg);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
-.top h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0;line-height:1.1}
+.brand{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.wml{display:block;color:var(--color-fg);line-height:0}
+.wm{display:block;height:40px;width:auto;max-width:100%}
+.top h1{font-family:var(--font-anthropic-sans);font-weight:400;font-size:var(--cds-font-size-heading);color:var(--color-fg-muted);margin:0;line-height:1.2;padding-left:18px;border-left:1px solid var(--color-border-line)}
 .tabs{display:flex;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);overflow:hidden;background:var(--color-panel)}
 .tabs button{font:inherit;font-size:var(--cds-font-size-body);padding:10px 18px;min-height:44px;border:0;background:transparent;color:var(--color-fg-muted);cursor:pointer}
 .tabs button+button{border-left:1px solid var(--color-border-line)}
@@ -135,7 +138,7 @@ body{margin:0;background:var(--bgc);color:var(--color-fg);font:16px/1.45 var(--f
 .eb .tabt,.ig .tabt{font-family:var(--font-anthropic-serif);font-weight:400;font-size:1.5rem;margin:0;line-height:1.15}
 .eb .period{margin:4px 0 0;color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
 .eb .row{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);align-items:center;justify-content:space-between}
-@media (max-width:640px){.ig .grp-row .tot{text-align:left}.ig .totw{display:inline-block;white-space:normal;max-width:9.5em}.tabs{width:100%}.tabs button{flex:1;padding:10px 6px}.eb .grid2{grid-template-columns:1fr}.eb .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.eb .card{padding:12px}.eb .tile .v{font-size:1.4rem;white-space:normal}.eb .dm-sec{padding-left:10px}}
+@media (max-width:640px){.wm{height:34px}.brand{flex-direction:column;align-items:flex-start}.top h1{padding-left:0;border-left:0}.ig .grp-row .tot{text-align:left}.ig .totw{display:inline-block;white-space:normal;max-width:9.5em}.tabs{width:100%}.tabs button{flex:1;padding:10px 6px}.eb .grid2{grid-template-columns:1fr}.eb .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.eb .card{padding:12px}.eb .tile .v{font-size:1.4rem;white-space:normal}.eb .dm-sec{padding-left:10px}}
 @media print{.eb-tab[hidden]{display:block!important}}
 </style>
 </head>
@@ -143,7 +146,7 @@ body{margin:0;background:var(--bgc);color:var(--color-fg);font:16px/1.45 var(--f
 <div class='wrap'>
 <p id='state'>Загружаю данные…</p>
 <div id='app' hidden>
-<div class='top' lang='ru'><h1>Эстетика Бренда. Воронка 50 Dashboard</h1><div class='tabs' role='tablist' aria-label='Разделы'><button type='button' role='tab' id='tab-all' data-tab='all' aria-controls='all' aria-selected='true'>Вся воронка</button><button type='button' role='tab' id='tab-instagram' data-tab='instagram' aria-controls='instagram' aria-selected='false'>Instagram</button><button type='button' role='tab' id='tab-avito' data-tab='avito' aria-controls='avito' aria-selected='false'>Авито</button></div></div>
+<div class='top' lang='ru'><div class='brand'><a class='wml' href='https://estbrand.ru/' target='_blank' rel='noopener'><svg class="wm" viewBox="0 -1556 16888 1966" role="img" aria-label="Эстетика бренда"><path fill="currentColor" d="M724 20Q592 20 483 -20Q374 -61 292 -132Q210 -202 160 -296Q111 -389 95 -496H364Q378 -427 410 -375Q442 -323 490 -288Q537 -253 598 -236Q658 -218 727 -218Q848 -218 940 -277Q1033 -336 1085 -453Q1137 -570 1137 -744Q1137 -917 1085 -1034Q1033 -1152 940 -1212Q848 -1272 726 -1272Q657 -1272 597 -1254Q537 -1237 490 -1202Q442 -1167 410 -1116Q378 -1064 365 -994H96Q114 -1116 168 -1212Q222 -1308 305 -1374Q388 -1441 494 -1476Q601 -1510 724 -1510Q919 -1510 1073 -1419Q1227 -1328 1316 -1156Q1405 -985 1405 -744Q1405 -505 1316 -334Q1228 -162 1074 -71Q920 20 724 20ZM573 -647V-868H1200V-647ZM2091 23Q1928 23 1808 -50Q1688 -122 1623 -252Q1557 -381 1557 -553Q1557 -727 1623 -858Q1688 -988 1808 -1060Q1928 -1132 2091 -1132Q2184 -1132 2264 -1108Q2344 -1084 2407 -1038Q2470 -993 2513 -928Q2555 -863 2573 -781L2330 -730Q2319 -773 2299 -808Q2278 -844 2248 -869Q2218 -894 2179 -908Q2140 -921 2093 -921Q2002 -921 1942 -872Q1882 -824 1852 -742Q1822 -659 1822 -554Q1822 -451 1852 -368Q1882 -285 1942 -236Q2002 -188 2093 -188Q2141 -188 2181 -202Q2220 -216 2251 -242Q2281 -268 2302 -305Q2323 -342 2333 -387L2576 -336Q2558 -252 2516 -186Q2473 -120 2410 -74Q2346 -27 2266 -2Q2185 23 2091 23ZM2998 0V-907H2640V-1118H3614V-907H3258V0ZM4180 23Q4011 23 3890 -48Q3768 -119 3703 -248Q3637 -377 3637 -552Q3637 -725 3702 -855Q3766 -985 3885 -1058Q4003 -1132 4163 -1132Q4265 -1132 4358 -1099Q4450 -1066 4522 -997Q4593 -928 4634 -822Q4674 -715 4674 -568V-486H3760V-663H4545L4423 -611Q4423 -705 4394 -776Q4365 -848 4308 -888Q4250 -928 4164 -928Q4078 -928 4018 -888Q3958 -847 3927 -780Q3895 -712 3895 -629V-507Q3895 -401 3931 -328Q3967 -255 4032 -218Q4097 -181 4183 -181Q4240 -181 4287 -198Q4333 -214 4367 -246Q4401 -279 4418 -326L4657 -277Q4630 -187 4565 -120Q4500 -52 4403 -14Q4305 23 4180 23ZM5096 0V-907H4738V-1118H5712V-907H5356V0ZM6827 0H6566V-707H6556L6075 0H5849V-1118H6109V-412H6119L6598 -1118H6827ZM7062 0V-1118H7322V-653H7416L7759 -1118H8071L7656 -568L8075 0H7761L7450 -438H7322V0ZM8499 23Q8393 23 8308 -16Q8223 -54 8174 -129Q8125 -204 8125 -314Q8125 -409 8161 -471Q8196 -533 8257 -570Q8317 -607 8393 -626Q8469 -645 8551 -653Q8648 -664 8709 -672Q8770 -680 8799 -698Q8827 -716 8827 -754V-759Q8827 -814 8805 -852Q8783 -891 8740 -912Q8696 -932 8632 -932Q8567 -932 8520 -912Q8472 -892 8442 -860Q8412 -828 8398 -791L8157 -840Q8190 -939 8259 -1004Q8328 -1068 8424 -1100Q8519 -1132 8631 -1132Q8710 -1132 8791 -1114Q8871 -1095 8938 -1051Q9005 -1007 9046 -933Q9087 -859 9087 -747V0H8838V-154H8828Q8803 -107 8760 -66Q8716 -26 8652 -2Q8587 23 8499 23ZM8566 -170Q8647 -170 8706 -202Q8764 -234 8797 -286Q8829 -339 8829 -401V-533Q8816 -523 8786 -514Q8755 -505 8718 -498Q8680 -491 8644 -486Q8607 -481 8582 -478Q8524 -470 8477 -452Q8430 -434 8404 -402Q8377 -369 8377 -317Q8377 -269 8402 -236Q8426 -204 8469 -187Q8511 -170 8566 -170ZM10281 24Q10127 24 10007 -45Q9886 -114 9817 -244Q9748 -374 9748 -558V-593Q9748 -738 9766 -856Q9784 -975 9827 -1067Q9869 -1159 9940 -1224Q10011 -1290 10117 -1328Q10222 -1366 10368 -1375Q10439 -1380 10475 -1394Q10510 -1407 10522 -1430Q10533 -1454 10534 -1490H10744Q10744 -1386 10708 -1321Q10671 -1256 10591 -1224Q10511 -1191 10380 -1181Q10240 -1171 10150 -1134Q10060 -1097 10013 -1008Q9966 -920 9951 -757H9958Q9987 -831 10049 -896Q10111 -961 10197 -1002Q10282 -1042 10381 -1042Q10501 -1042 10598 -976Q10694 -911 10751 -796Q10808 -680 10808 -531Q10808 -372 10741 -246Q10673 -121 10554 -48Q10435 24 10281 24ZM10282 -184Q10367 -184 10428 -224Q10488 -264 10520 -339Q10552 -414 10552 -520Q10552 -626 10521 -700Q10490 -775 10431 -815Q10372 -855 10288 -855Q10203 -855 10139 -813Q10075 -771 10040 -694Q10004 -618 10004 -515Q10004 -416 10038 -342Q10071 -267 10133 -226Q10195 -184 10282 -184ZM10994 418V-1118H11248V-933H11265Q11285 -973 11322 -1019Q11359 -1065 11423 -1098Q11486 -1132 11585 -1132Q11715 -1132 11819 -1066Q11923 -1000 11985 -872Q12046 -743 12046 -557Q12046 -373 11986 -244Q11926 -115 11822 -48Q11717 20 11584 20Q11489 20 11425 -12Q11361 -45 11323 -91Q11285 -137 11265 -177H11254V418ZM11514 -194Q11601 -194 11660 -242Q11719 -289 11749 -372Q11779 -454 11779 -558Q11779 -662 11750 -744Q11720 -825 11661 -872Q11602 -918 11514 -918Q11428 -918 11369 -873Q11310 -828 11280 -748Q11249 -667 11249 -558Q11249 -449 11280 -367Q11310 -285 11370 -240Q11429 -194 11514 -194ZM12725 23Q12556 23 12435 -48Q12313 -119 12248 -248Q12182 -377 12182 -552Q12182 -725 12247 -855Q12311 -985 12430 -1058Q12548 -1132 12708 -1132Q12810 -1132 12903 -1099Q12995 -1066 13067 -997Q13138 -928 13179 -822Q13219 -715 13219 -568V-486H12305V-663H13090L12968 -611Q12968 -705 12939 -776Q12910 -848 12853 -888Q12795 -928 12709 -928Q12623 -928 12563 -888Q12503 -847 12472 -780Q12440 -712 12440 -629V-507Q12440 -401 12476 -328Q12512 -255 12577 -218Q12642 -181 12728 -181Q12785 -181 12832 -198Q12878 -214 12912 -246Q12946 -279 12963 -326L13202 -277Q13175 -187 13110 -120Q13045 -52 12948 -14Q12850 23 12725 23ZM14184 -682V-468H13590V-682ZM13661 -1118V0H13401V-1118ZM14375 -1118V0H14115V-1118ZM14513 325V-215H14601Q14637 -243 14661 -290Q14685 -337 14701 -402Q14717 -467 14727 -548Q14737 -629 14745 -724L14777 -1118H15582V-215H15754V325H15503V0H14769V325ZM14870 -215H15334V-907H15001L14986 -724Q14972 -545 14947 -419Q14923 -293 14870 -215ZM16203 23Q16097 23 16012 -16Q15927 -54 15878 -129Q15829 -204 15829 -314Q15829 -409 15864 -471Q15900 -533 15960 -570Q16021 -607 16097 -626Q16173 -645 16255 -653Q16352 -664 16413 -672Q16474 -680 16502 -698Q16531 -716 16531 -754V-759Q16531 -814 16509 -852Q16487 -891 16443 -912Q16400 -932 16336 -932Q16271 -932 16223 -912Q16176 -892 16146 -860Q16116 -828 16102 -791L15861 -840Q15894 -939 15963 -1004Q16032 -1068 16127 -1100Q16223 -1132 16335 -1132Q16414 -1132 16494 -1114Q16575 -1095 16642 -1051Q16709 -1007 16750 -933Q16791 -859 16791 -747V0H16542V-154H16532Q16507 -107 16463 -66Q16420 -26 16355 -2Q16291 23 16203 23ZM16270 -170Q16351 -170 16409 -202Q16468 -234 16500 -286Q16533 -339 16533 -401V-533Q16520 -523 16489 -514Q16459 -505 16421 -498Q16384 -491 16347 -486Q16311 -481 16286 -478Q16228 -470 16181 -452Q16134 -434 16107 -402Q16081 -369 16081 -317Q16081 -269 16105 -236Q16130 -204 16172 -187Q16215 -170 16270 -170Z"/></svg></a><h1>Воронка 50 Dashboard</h1></div><div class='tabs' role='tablist' aria-label='Разделы'><button type='button' role='tab' id='tab-all' data-tab='all' aria-controls='all' aria-selected='true'>Вся воронка</button><button type='button' role='tab' id='tab-instagram' data-tab='instagram' aria-controls='instagram' aria-selected='false'>Instagram</button><button type='button' role='tab' id='tab-avito' data-tab='avito' aria-controls='avito' aria-selected='false'>Авито</button></div></div>
 <section class='eb-tab' id='all' role='tabpanel' aria-labelledby='tab-all'>
 <div class="eb">
   <header id="head"><div class="row"><div><h2 class="tabt">Вся воронка 50</h2><p class="period" data-draw="f-period" data-source="stamp">—</p></div><select class="dash-select" data-draw="f-monthSel" data-source="f_months" aria-label="Месяц"></select></div><p class="lead" data-read lang="ru">За месяц в воронку пришло <b data-draw="t-leads" data-source="f_totals" data-field="leads" data-row="0">—</b> заявок с потенциалом <b data-draw="t-pot" data-source="f_totals" data-field="potential" data-row="0">—</b>. Больше всего заявок дал <b data-draw="t-topn" data-source="f_bySource" data-field="source" data-row="0">—</b>, а больше всего потенциальных денег — <b data-draw="t-topsum" data-source="f_bySource" data-field="source">—</b>. Менеджеры ДМ передали в 50-ю <b data-draw="t-dmn" data-source="f_totals" data-field="dmLeads" data-row="0">—</b> сделок на <b data-draw="t-dms" data-source="f_totals" data-field="dmPotential" data-row="0">—</b>, из них уже оплачено <b data-draw="t-dmsold" data-source="f_totals" data-field="dmSoldSum" data-row="0">—</b>.</p></header>
@@ -159,20 +162,20 @@ body{margin:0;background:var(--bgc);color:var(--color-fg);font:16px/1.45 var(--f
 
   <section class="dm-sec" id="onec">
     <h2>Выручка по 1С</h2>
-    <p class="lead" data-read lang="ru">По 1С за декабрь отгружено <b data-draw="oc-t-sales" data-source="onecSum" data-field="sales" data-row="0">—</b>, оплачено <b data-draw="oc-t-pays" data-source="onecSum" data-field="pays" data-row="0">—</b>.</p>
+    <p class="lead" data-read lang="ru">По 1С за месяц отгружено <b data-draw="oc-t-sales" data-source="onecSum" data-field="sales" data-row="0">—</b>, оплачено <b data-draw="oc-t-pays" data-source="onecSum" data-field="pays" data-row="0">—</b>.</p>
     <div class="card" id="onec-orgs" style="margin-top: var(--cds-gap-md)" data-embeddable>
       <h2>Итог по каждому ИП</h2>
       <div class="tw">
-        <table data-source="onec_orgs" data-row-key="org">
+        <table data-source="oc_orgs" data-row-key="org">
           <thead><tr><th data-field="org">ИП</th><th class="n" data-field="sales_n">Реализаций</th><th class="n" data-field="sales">Реализации, ₽</th><th class="n" data-field="pays_n">Поступлений</th><th class="n" data-field="pays">Оплаты, ₽</th><th class="n" data-field="direct">На счёт от клиентов, ₽</th><th class="n" data-field="acquiring">Карты и СБП, ₽</th></tr></thead>
           <tbody data-draw="oc-tb-org"></tbody>
         </table>
       </div>
-      <p class="note">Банк загружен в 1С по <span data-draw="oc-bank" data-source="onec_orgs" data-field="bank_to" data-row="0">—</span>, поэтому более поздних оплат здесь нет. Приходных кассовых ордеров за декабрь нет. Карты и СБП приходят общими выплатами за вычетом комиссии, без разбивки по клиентам. Данные 1С выгружены 24.12.2026.</p>
+      <p class="note">Банк загружен в 1С по <span data-draw="oc-bank" data-source="oc_orgs" data-field="bank_to" data-row="0">—</span>, поэтому более поздних оплат здесь нет. Наличные из кассы сюда не входят. Карты и СБП приходят общими выплатами за вычетом комиссии, без разбивки по клиентам. Данные 1С выгружены <span data-draw="oc-upd" data-source="oc_orgs" data-field="updated" data-row="0">—</span>.</p>
     </div>
     <div class="card" id="onec-daily" style="margin-top: var(--cds-gap-md)" data-embeddable>
       <h2>Реализации и оплаты по дням</h2>
-      <div class="chart" data-draw="oc-ch-day" data-source="onecDaily" role="img" aria-label="Реализации и оплаты по 1С по дням декабря"></div>
+      <div class="chart" data-draw="oc-ch-day" data-source="onecDaily" role="img" aria-label="Реализации и оплаты по 1С по дням месяца"></div>
       <div class="legend"><span><i data-draw="oc-lg-s"></i>Реализации</span><span><i data-draw="oc-lg-p"></i>Оплаты</span></div>
     </div>
   </section>
@@ -506,7 +509,7 @@ window.ebShort = (v) => v >= 1e6 ? d3.format('.2~f')(v/1e6).replace('.', ',') + 
 window.ebInt = (v) => d3.format(',')(v).replace(/,/g, '\u202f');
 window.ebSrcOrder = ['Instagram ЭБ','Telegram ЭБ','Сайт и формы','Передача из ДМ','MAX ЭБ','Авито (бот ДМ)','Авито ЭБ','Повторные / вручную','Звонок','Telegram/WhatsApp ЭБ (старые линии)','Другое'];
 
-dash.calc('f_totals', { title: 'Итоги месяца', description: 'Число заявок, потенциал, продано и передачи из ДМ',
+dash.calc('f_totals', { title: 'Итоги декабря', description: 'Число заявок, потенциал, продано и передачи из ДМ',
   inputs: ['f_month'], fn: (leads) => {
     const sold = leads.filter(r => r.status === 'Продано');
     const dm = leads.filter(r => r.source === 'Передача из ДМ');
@@ -537,14 +540,14 @@ dash.calc('f_dmFunnel', { title: 'Передачи из ДМ по исходно
   inputs: ['f_month'], fn: (leads) => d3.rollups(leads.filter(r => r.from_funnel), v => ({ leads: v.length, potential: d3.sum(v, r => +r.amount || 0) }),
     r => r.from_funnel).map(([from_funnel, o]) => ({ from_funnel, ...o })).sort((a, b) => b.leads - a.leads) });
 
-dash.calc('f_revBySource', { title: 'Выручка месяца по источникам', description: 'Реальные оплаты, суммы задним числом и без подтверждения — по источнику',
+dash.calc('f_revBySource', { title: 'Выручка декабря по источникам', description: 'Реальные оплаты, суммы задним числом и без подтверждения — по источнику',
   inputs: ['f_revm'], fn: (revenue) => d3.rollups(revenue, v => ({
       real: d3.sum(v.filter(r => r.kind === 'Реальная оплата'), r => +r.amount || 0),
       retro: d3.sum(v.filter(r => r.kind === 'Сумма проставлена задним числом'), r => +r.amount || 0),
       unconfirmed: d3.sum(v.filter(r => r.kind === 'Без подтверждения оплаты'), r => +r.amount || 0),
       total: d3.sum(v, r => +r.amount || 0) }), r => r.source).map(([source, o]) => ({ source, ...o })).sort((a, b) => b.total - a.total) });
 
-dash.calc('f_revTotal', { title: 'Выручка месяца — итог', description: 'Сумма выигранных и оплаченных сделок воронки 50 за месяц',
+dash.calc('f_revTotal', { title: 'Выручка декабря — итог', description: 'Сумма выигранных и оплаченных сделок воронки 50 в декабре',
   inputs: ['f_revm'], fn: (revenue) => [{ total: d3.sum(revenue, r => +r.amount || 0),
     real: d3.sum(revenue.filter(r => r.kind === 'Реальная оплата'), r => +r.amount || 0) }] });
 
@@ -553,7 +556,7 @@ dash.calc('f_weekly', { title: 'Заявки по неделям', description: 
     const wk = (d) => { let t = new Date(d + 'T00:00:00Z'); if (t < first) t = first; const s = d3.utcMonday.floor(t), e = d3.utcDay.offset(s, 6); return f(s < first ? first : s) + '–' + f(e > last ? last : e); };
     return d3.rollups(leads, v => v.length, r => wk(r.created), r => r.source).flatMap(([week, a]) => a.map(([source, n]) => ({ week, source, n }))); } });
 
-dash.calc('f_byManager', { title: 'Заявки по ответственным', description: 'Кто ведёт заявки месяца и чем они закончились',
+dash.calc('f_byManager', { title: 'Заявки по ответственным', description: 'Кто ведёт декабрьские заявки и чем они закончились',
   inputs: ['f_month'], fn: (leads) => d3.rollups(leads, v => {
     const open = v.filter(r => r.status === 'В работе'); const sold = v.filter(r => r.status === 'Продано');
     return { leads: v.length, open: open.length, openSum: d3.sum(open, r => +r.amount || 0), sold: sold.length, soldSum: d3.sum(sold, r => +r.amount || 0), lost: v.filter(r => r.status === 'Провал').length };
@@ -629,7 +632,7 @@ dash.draw('lg-rev', (el) => { el.replaceChildren(...REVK.map(([k, n, i]) => { co
 dash.draw('ch-rev', (el) => {
   const rows = ok('f_revBySource'); el.replaceChildren(); if (!rows) { el.textContent = '—'; return; }
   const W = el.clientWidth || 320, rowH = 30;
-  const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Выручка месяца по источникам');
+  const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Выручка декабря по источникам');
   const probe = svg.append('g'); const lw = Math.min(W * 0.45, d3.max(rows, r => { const t = probe.append('text').text(r.source); const w = t.node().getComputedTextLength(); t.remove(); return w; }) + 10); probe.remove();
   const H = rows.length * rowH + 8; svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
   const p2 = svg.append('g'); const vw = d3.max(rows, r => { const t = p2.append('text').text(ebShort(r.total)); const w = t.node().getComputedTextLength(); t.remove(); return w; }) + 14; p2.remove();
@@ -680,12 +683,12 @@ dash.draw('sel-src', (sel) => { const rows = ok('f_month') || []; const srcs = [
   sel.replaceChildren(new Option('Все источники', ''), ...srcs.map(s => new Option(s, s))); sel.value = window.ebSel || ''; sel.onchange = () => { window.ebSel = sel.value; dash.draw('tb-all'); }; });
 dash.draw('tb-all', (tb) => { tb.replaceChildren(); (ok('f_month') || []).filter(r => !window.ebSel || r.source === window.ebSel).slice().reverse().forEach(r => { const tr = tb.insertRow(); tr.dataset.key = r.id; cell(tr, dfmt(r.created)); linkCell(tr, r); cell(tr, r.source); cell(tr, r.stage); cell(tr, r.manager); cell(tr, ebInt(+r.amount || 0), 'n'); }); });
 </script>
-<script>{
-dash.calc('onecDaily', { title: '1С по дням', inputs: ['onec_daily'], fn: (d) => d.map((r) => ({ date: r.date, sales: +r.sales, pays: +r.pays })) });
-dash.calc('onecSum', { title: 'Итоги 1С', description: 'Реализации и оплаты за декабрь по двум ИП вместе',
-  inputs: ['onec_orgs'], fn: (orgs) => [{ sales: d3.sum(orgs, r => +r.sales), pays: d3.sum(orgs, r => +r.pays) }] });
-}</script>
-
+<script>
+dash.calc('oc_orgs', { title: '1С: итоги месяца по ИП', description: 'Реализации и оплаты выбранного месяца по каждому ИП', inputs: ['onec_orgs', 'f_month'], fn: (orgs, leads) => leads.length ? orgs.filter((r) => r.month === leads[0].month) : [] });
+dash.calc('onecDaily', { title: '1С по дням', inputs: ['onec_daily', 'f_month'], fn: (d, leads) => d.filter((r) => leads.length && r.date.slice(0, 7) === leads[0].month).map((r) => ({ date: r.date, sales: +r.sales, pays: +r.pays })) });
+dash.calc('onecSum', { title: 'Итоги 1С', description: 'Реализации и оплаты месяца по двум ИП вместе', inputs: ['oc_orgs'], fn: (orgs) => [{ sales: d3.sum(orgs, (r) => +r.sales), pays: d3.sum(orgs, (r) => +r.pays) }] });
+dash.onData(() => { const k = dash.data('oc_orgs'), h = k.status === 'ok' && !k.data.length; document.querySelectorAll('#onec').forEach((e) => { if (e.hidden !== h) e.hidden = h; }); });
+</script>
 <script>{
 const ok = (id) => { const d = dash.data(id); return d.status === 'ok' ? d.data : null; };
 const txt = (name, id, f) => dash.draw(name, (el) => { const r = ok(id); el.classList.remove('dash-skeleton'); el.textContent = r && r.length ? f(r) : '—'; });
@@ -695,13 +698,14 @@ const dfmt = (s) => s ? s.slice(8, 10) + '.' + s.slice(5, 7) : '—';
 const money = (v) => d3.format(Number.isInteger(+v) ? ',.0f' : ',.2f')(+v || 0).replace(/,/g, '\u202f').replace('.', ',');
 txt('oc-t-sales', 'onecSum', r => ebRub(r[0].sales));
 txt('oc-t-pays', 'onecSum', r => ebRub(r[0].pays));
-txt('oc-bank', 'onec_orgs', r => dfmt(r[0].bank_to));
+txt('oc-bank', 'oc_orgs', r => dfmt(r[0].bank_to));
+txt('oc-upd', 'oc_orgs', r => dfmt(r[0].updated) + ' ' + r[0].updated.slice(11, 16));
 dash.draw('oc-lg-s', (el) => { el.style.background = dash.colors[0]; });
 dash.draw('oc-lg-p', (el) => { el.style.background = dash.colors[2]; });
 dash.draw('oc-ch-day', (el) => {
   const rows = ok('onecDaily'); el.replaceChildren(); if (!rows) { el.textContent = '—'; return; }
   const W = el.clientWidth || 320, H = 240, m = { t: 12, r: 8, b: 24, l: 52 };
-  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Реализации и оплаты по 1С по дням декабря');
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Реализации и оплаты по 1С по дням месяца');
   const x = d3.scaleBand().domain(rows.map(r => r.date)).range([m.l, W - m.r]).padding(0.2);
   const y = d3.scaleLinear().domain([0, d3.max(rows, r => Math.max(r.sales, r.pays)) || 1]).nice().range([H - m.b, m.t]);
   const step = Math.ceil(rows.length / Math.max(1, Math.floor((W - m.l - m.r) / 40)));
@@ -714,10 +718,7 @@ dash.draw('oc-ch-day', (el) => {
     .on('pointermove', (ev, d) => { const [px, py] = d3.pointer(ev, el); tip.style('display', null).text(`${dfmt(d.date)}: реализации ${ebRub(d.sales)} · оплаты ${ebRub(d.pays)}`); const tw = tip.node().offsetWidth; tip.style('left', Math.max(0, Math.min(px + 12, el.clientWidth - tw)) + 'px').style('top', (py + 14) + 'px'); })
     .on('pointerleave', () => tip.style('display', 'none'));
 });
-dash.draw('oc-tb-org', (tb) => { tb.replaceChildren(); (ok('onec_orgs') || []).forEach(r => { const tr = tb.insertRow(); tr.dataset.key = r.org; cell(tr, r.org); cell(tr, r.sales_n, 'n'); cell(tr, money(r.sales), 'n'); cell(tr, r.pays_n, 'n'); cell(tr, money(r.pays), 'n'); cell(tr, money(r.direct), 'n'); cell(tr, money(r.acquiring), 'n'); }); });
-}</script>
-<script>{
-dash.onData(() => { const k = dash.data('f_month'); document.querySelectorAll('#onec').forEach((e) => { const h = k.status === 'ok' && !!k.data[0] && k.data[0].month !== '2026-12'; if (e.hidden !== h) e.hidden = h; }); });
+dash.draw('oc-tb-org', (tb) => { tb.replaceChildren(); (ok('oc_orgs') || []).forEach(r => { const tr = tb.insertRow(); tr.dataset.key = r.org; cell(tr, r.org); cell(tr, r.sales_n, 'n'); cell(tr, money(r.sales), 'n'); cell(tr, r.pays_n, 'n'); cell(tr, money(r.pays), 'n'); cell(tr, money(r.direct), 'n'); cell(tr, money(r.acquiring), 'n'); }); });
 }</script>
 <script>
 {

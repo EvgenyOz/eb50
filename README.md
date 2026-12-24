@@ -1,4 +1,4 @@
-# ЭБ50 дэшборд
+# Эстетика Бренда. Воронка 50 Dashboard
 
 Страница: https://evgenyoz.github.io/eb50/
 

@@ -157,6 +157,25 @@ body{margin:0;background:var(--bgc);color:var(--color-fg);font:16px/1.45 var(--f
     <div class="card tile" id="kpi-rev" data-embeddable><div class="k">Выручка месяца (по Битриксу)</div><div class="v" data-draw="k-rev" data-source="f_revTotal" data-field="total" data-row="0">—</div><div class="s">из них реальных оплат <span data-draw="k-real" data-source="f_revTotal" data-field="real" data-row="0">—</span></div></div>
   </section>
 
+  <section class="dm-sec" id="onec">
+    <h2>Выручка по 1С</h2>
+    <p class="lead" data-read lang="ru">По 1С за декабрь отгружено <b data-draw="oc-t-sales" data-source="onecSum" data-field="sales" data-row="0">—</b>, оплачено <b data-draw="oc-t-pays" data-source="onecSum" data-field="pays" data-row="0">—</b>.</p>
+    <div class="card" id="onec-orgs" style="margin-top: var(--cds-gap-md)" data-embeddable>
+      <h2>Итог по каждому ИП</h2>
+      <div class="tw">
+        <table data-source="onec_orgs" data-row-key="org">
+          <thead><tr><th data-field="org">ИП</th><th class="n" data-field="sales_n">Реализаций</th><th class="n" data-field="sales">Реализации, ₽</th><th class="n" data-field="pays_n">Поступлений</th><th class="n" data-field="pays">Оплаты, ₽</th><th class="n" data-field="direct">На счёт от клиентов, ₽</th><th class="n" data-field="acquiring">Карты и СБП, ₽</th></tr></thead>
+          <tbody data-draw="oc-tb-org"></tbody>
+        </table>
+      </div>
+      <p class="note">Банк загружен в 1С по <span data-draw="oc-bank" data-source="onec_orgs" data-field="bank_to" data-row="0">—</span>, поэтому более поздних оплат здесь нет. Приходных кассовых ордеров за декабрь нет. Карты и СБП приходят общими выплатами за вычетом комиссии, без разбивки по клиентам. Данные 1С выгружены 24.12.2026.</p>
+    </div>
+    <div class="card" id="onec-daily" style="margin-top: var(--cds-gap-md)" data-embeddable>
+      <h2>Реализации и оплаты по дням</h2>
+      <div class="chart" data-draw="oc-ch-day" data-source="onecDaily" role="img" aria-label="Реализации и оплаты по 1С по дням декабря"></div>
+      <div class="legend"><span><i data-draw="oc-lg-s"></i>Реализации</span><span><i data-draw="oc-lg-p"></i>Оплаты</span></div>
+    </div>
+  </section>
 
   <section class="grid2" id="sources">
     <div class="card" id="src-count" data-embeddable>
@@ -439,15 +458,17 @@ body{margin:0;background:var(--bgc);color:var(--color-fg);font:16px/1.45 var(--f
 <script>
 {
   // Данные лежат в data/*.csv, их каждый вечер обновляет агент «ЭБ50 дэшборд»
-  const FILES = ['f_leads', 'f_rev', 'ig_leads', 'ig_chatplace', 'ig_reels', 'ig_account', 'ig_costs', 'av_leads', 'av_stats', 'av_spend', 'av_ads', 'stamp'];
-  const DS = {}, CALC = {}, RES = {}, DRAW = {}, params = {};
+  const FILES = ['f_leads', 'f_rev', 'ig_leads', 'ig_chatplace', 'ig_reels', 'ig_account', 'ig_costs', 'av_leads', 'av_stats', 'av_spend', 'av_ads', 'onec_orgs', 'onec_daily', 'stamp'];
+  const DS = {}, CALC = {}, RES = {}, DRAW = {}, params = {}, ON = [];
   const parseCSV = (text) => { const rows = d3.csvParse(text); delete rows.columns; return rows; };
-  const paint = () => document.querySelectorAll('[data-draw]').forEach((el) => { if (el.closest('[hidden]')) return; const f = DRAW[el.getAttribute('data-draw')]; if (f) { try { f(el); } catch (e) { console.error(el.getAttribute('data-draw'), e); } } });
+  const paint = () => { ON.forEach((f) => { try { f(); } catch (e) { console.error(e); } }); draws(); };
+  const draws = () => document.querySelectorAll('[data-draw]').forEach((el) => { if (el.closest('[hidden]')) return; const f = DRAW[el.getAttribute('data-draw')]; if (f) { try { f(el); } catch (e) { console.error(el.getAttribute('data-draw'), e); } } });
   const runAll = () => { for (const [id, c] of Object.entries(CALC)) { try { RES[id] = {status: 'ok', data: c.fn(...c.inputs.map((n) => n in CALC ? RES[n].data : DS[n]))}; } catch (e) { console.error(id, e); RES[id] = {status: 'error', data: null}; } } paint(); };
   window.dash = {
     calc: (id, c) => { CALC[id] = c; },
     data: (id) => id in RES ? RES[id] : id in DS ? {status: 'ok', data: DS[id]} : {status: 'loading', data: []},
     draw: (name, fn) => { if (fn) DRAW[name] = fn; else document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => DRAW[name] && DRAW[name](el)); },
+    onData: (f) => { ON.push(f); },
     params: () => params,
     setParams: (p) => { Object.assign(params, p); runAll(); },
     setLink: (id) => history.replaceState(null, '', '#' + id),
@@ -659,6 +680,45 @@ dash.draw('sel-src', (sel) => { const rows = ok('f_month') || []; const srcs = [
   sel.replaceChildren(new Option('Все источники', ''), ...srcs.map(s => new Option(s, s))); sel.value = window.ebSel || ''; sel.onchange = () => { window.ebSel = sel.value; dash.draw('tb-all'); }; });
 dash.draw('tb-all', (tb) => { tb.replaceChildren(); (ok('f_month') || []).filter(r => !window.ebSel || r.source === window.ebSel).slice().reverse().forEach(r => { const tr = tb.insertRow(); tr.dataset.key = r.id; cell(tr, dfmt(r.created)); linkCell(tr, r); cell(tr, r.source); cell(tr, r.stage); cell(tr, r.manager); cell(tr, ebInt(+r.amount || 0), 'n'); }); });
 </script>
+<script>{
+dash.calc('onecDaily', { title: '1С по дням', inputs: ['onec_daily'], fn: (d) => d.map((r) => ({ date: r.date, sales: +r.sales, pays: +r.pays })) });
+dash.calc('onecSum', { title: 'Итоги 1С', description: 'Реализации и оплаты за декабрь по двум ИП вместе',
+  inputs: ['onec_orgs'], fn: (orgs) => [{ sales: d3.sum(orgs, r => +r.sales), pays: d3.sum(orgs, r => +r.pays) }] });
+}</script>
+
+<script>{
+const ok = (id) => { const d = dash.data(id); return d.status === 'ok' ? d.data : null; };
+const txt = (name, id, f) => dash.draw(name, (el) => { const r = ok(id); el.classList.remove('dash-skeleton'); el.textContent = r && r.length ? f(r) : '—'; });
+const cell = (tr, v, cls) => { const td = tr.insertCell(); if (cls) td.className = cls; td.textContent = v; return td; };
+const linkCell = (tr, text, url) => { const td = tr.insertCell(); if (/^https:\/\//.test(url)) { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = text; td.append(a); } else td.textContent = text; };
+const dfmt = (s) => s ? s.slice(8, 10) + '.' + s.slice(5, 7) : '—';
+const money = (v) => d3.format(Number.isInteger(+v) ? ',.0f' : ',.2f')(+v || 0).replace(/,/g, '\u202f').replace('.', ',');
+txt('oc-t-sales', 'onecSum', r => ebRub(r[0].sales));
+txt('oc-t-pays', 'onecSum', r => ebRub(r[0].pays));
+txt('oc-bank', 'onec_orgs', r => dfmt(r[0].bank_to));
+dash.draw('oc-lg-s', (el) => { el.style.background = dash.colors[0]; });
+dash.draw('oc-lg-p', (el) => { el.style.background = dash.colors[2]; });
+dash.draw('oc-ch-day', (el) => {
+  const rows = ok('onecDaily'); el.replaceChildren(); if (!rows) { el.textContent = '—'; return; }
+  const W = el.clientWidth || 320, H = 240, m = { t: 12, r: 8, b: 24, l: 52 };
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Реализации и оплаты по 1С по дням декабря');
+  const x = d3.scaleBand().domain(rows.map(r => r.date)).range([m.l, W - m.r]).padding(0.2);
+  const y = d3.scaleLinear().domain([0, d3.max(rows, r => Math.max(r.sales, r.pays)) || 1]).nice().range([H - m.b, m.t]);
+  const step = Math.ceil(rows.length / Math.max(1, Math.floor((W - m.l - m.r) / 40)));
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(v => v ? d3.format('.0f')(v / 1e3) + ' тыс.' : '0').tickSize(-(W - m.l - m.r))).call(g => g.select('.domain').remove()).call(g => g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'));
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickSize(0).tickValues(rows.filter((r, i) => i % step === 0).map(r => r.date)).tickFormat(dfmt)).call(g => g.select('.domain').style('stroke', 'var(--cds-chart-axis)'));
+  const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+  const g = svg.selectAll('g.d').data(rows).join('g').attr('class', 'd'); const bw = x.bandwidth() / 2;
+  [['sales', 0], ['pays', 2]].forEach(([k, c], i) => g.append('rect').attr('x', d => x(d.date) + i * bw).attr('width', Math.max(1, bw - 1)).attr('y', d => y(d[k])).attr('height', d => y(0) - y(d[k])).style('fill', dash.colors[c]));
+  g.append('rect').attr('x', d => x(d.date)).attr('width', x.bandwidth()).attr('y', m.t).attr('height', H - m.t - m.b).style('fill', 'transparent')
+    .on('pointermove', (ev, d) => { const [px, py] = d3.pointer(ev, el); tip.style('display', null).text(`${dfmt(d.date)}: реализации ${ebRub(d.sales)} · оплаты ${ebRub(d.pays)}`); const tw = tip.node().offsetWidth; tip.style('left', Math.max(0, Math.min(px + 12, el.clientWidth - tw)) + 'px').style('top', (py + 14) + 'px'); })
+    .on('pointerleave', () => tip.style('display', 'none'));
+});
+dash.draw('oc-tb-org', (tb) => { tb.replaceChildren(); (ok('onec_orgs') || []).forEach(r => { const tr = tb.insertRow(); tr.dataset.key = r.org; cell(tr, r.org); cell(tr, r.sales_n, 'n'); cell(tr, money(r.sales), 'n'); cell(tr, r.pays_n, 'n'); cell(tr, money(r.pays), 'n'); cell(tr, money(r.direct), 'n'); cell(tr, money(r.acquiring), 'n'); }); });
+}</script>
+<script>{
+dash.onData(() => { const k = dash.data('f_month'); document.querySelectorAll('#onec').forEach((e) => { const h = k.status === 'ok' && !!k.data[0] && k.data[0].month !== '2026-12'; if (e.hidden !== h) e.hidden = h; }); });
+}</script>
 <script>
 {
   const num = (v) => +String(v ?? '') || 0;

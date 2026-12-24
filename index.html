@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ЭБ50 дэшборд</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23191918'/%3E%3Cpath d='M4 12V8M8 12V4M12 12V6' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;
+--bgc:light-dark(#f6f5f2,#141413);--color-bg:light-dark(#ffffff,#1c1c1a);--color-panel:light-dark(#ffffff,#21211f);
+--color-fg:light-dark(#191918,#ecebe6);--color-fg-muted:light-dark(#66655f,#a3a29b);--color-border-line:light-dark(#e3e1da,#34332f);
+--color-bad:light-dark(#c2361f,#f07a63);--color-ok:light-dark(#1d7a46,#5cc58a);
+--cds-text-secondary:light-dark(#66655f,#a3a29b);--cds-surface-popover:light-dark(#ffffff,#2a2a27);--cds-border:light-dark(#dcdad2,#3a3935);
+--cds-shadow-popover:0 4px 16px rgba(0,0,0,.12);--cds-chart-grid:light-dark(#ecebe5,#2e2d2a);--cds-chart-reference:light-dark(#8a897f,#8f8e86);
+--font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--font-anthropic-serif:Georgia,"Times New Roman",serif;
+--cds-font-size-title:2rem;--cds-font-size-heading:1.15rem;--cds-font-size-body:.95rem;--cds-font-size-caption:.8rem;--cds-font-weight-medium:600;
+--color-warn:light-dark(#b7791f,#e0a84a);--cds-text-primary:var(--color-fg);--cds-chart-muted:light-dark(#c9c6bc,#55534c);--cds-chart-axis:light-dark(#bdbab0,#4a4944);--cds-gap-xs:4px;--cds-gap-xl:28px;--cds-pad-xs:6px;--cds-pad-sm:9px;--cds-pad-md:14px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:20px;--cds-radius:10px;--cds-pad-lg:18px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bgc);color:var(--color-fg);font:16px/1.45 var(--font-anthropic-sans);overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(14px,3vw,32px)}
+.dash-select{font:inherit;font-size:1rem;padding:8px 12px;min-height:44px;max-width:100%;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg);color:var(--color-fg)}
+[hidden]{display:none!important}
+
+.eb { font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-xl); }
+.eb h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+.eb h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm); }
+.eb .lead { color: var(--color-fg-muted); margin: var(--cds-gap-sm) 0 0; max-width: 70ch; line-height: 1.5; }
+.eb .lead b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.eb .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-md); }
+.eb .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.eb .tile .k { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.eb .tile .v { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin-top: var(--cds-gap-xs); white-space: nowrap; }
+.eb .tile .s { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-xs); }
+.eb .tile.accent { border-color: var(--color-warn); }
+.eb .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-md); }
+.eb .note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-sm) 0 0; line-height: 1.45; }
+.eb .chart { position: relative; min-height: 220px; }
+.eb .chart svg { display: block; width: 100%; }
+.eb .chart text { font-size: var(--cds-font-size-caption); fill: var(--cds-text-secondary); }
+.eb .chart .lbl { fill: var(--color-fg); }
+.eb .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; }
+.eb .legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-sm); }
+.eb .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.eb .tw { overflow-x: auto; }
+.eb table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-body); font-variant-numeric: tabular-nums; }
+.eb th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.eb td { padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.eb td.n, .eb th.n { text-align: right; white-space: nowrap; }
+.eb .dm-sec { border-left: 3px solid var(--color-warn); padding-left: var(--cds-pad-lg); }
+.eb .pill { display: inline-block; font-size: var(--cds-font-size-caption); padding: 0 6px; border-radius: 999px; border: 1px solid var(--color-border-line); color: var(--color-fg-muted); white-space: nowrap; }
+.eb .bar-row { display: flex; align-items: center; gap: var(--cds-gap-sm); }
+.eb .toolbar { display: flex; gap: var(--cds-gap-md); align-items: center; flex-wrap: wrap; margin-bottom: var(--cds-gap-sm); }
+.eb a { color: inherit; }
+.eb details summary { cursor: pointer; color: var(--color-fg-muted); }
+.eb details p, .eb details li { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.5; }
+
+.ig{display:grid;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans)}
+.ig h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0;line-height:1.1}
+.ig h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-sm)}
+.ig h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:0 0 6px}
+.ig .period{margin:4px 0 0;font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted)}
+.ig .muted{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.ig .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.ig .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:var(--cds-gap-md)}
+.ig .tile .v{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;white-space:nowrap;display:block;margin:4px 0}
+.ig .split{display:block;font-size:var(--cds-font-size-caption);margin-top:2px}
+.ig .split b{font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
+.ig .grp{font-size:var(--cds-font-size-caption);text-transform:uppercase;letter-spacing:.04em;color:var(--color-fg-muted);margin:0 0 6px}
+.ig .row{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);align-items:center;justify-content:space-between}
+.ig .stack{display:grid;gap:var(--cds-gap-lg)}
+.ig .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(22em,1fr));gap:var(--cds-gap-md)}
+.ig .chart{position:relative;min-height:230px}
+.ig .chart text{fill:var(--cds-text-secondary);font-size:11px}
+.ig .key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:var(--cds-font-size-caption);margin:0 0 var(--cds-gap-sm)}
+.ig .key span{display:inline-flex;align-items:center;gap:6px}
+.ig .key i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.ig .tip{position:absolute;pointer-events:none;max-width:280px;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:6px;padding:6px 8px;font-size:var(--cds-font-size-caption);z-index:2}
+.ig .scroll{overflow-x:auto}
+.ig table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-body);font-variant-numeric:tabular-nums}
+.ig th,.ig td{padding:6px 7px;border-bottom:1px solid var(--color-border-line);text-align:right;white-space:nowrap}
+.ig th:first-child,.ig td:first-child{text-align:left}
+.ig td.w{text-align:left;white-space:normal}
+.ig th{font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.ig td .sub{display:block;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.ig td a{color:inherit}
+.ig .bad{color:var(--color-bad)}
+.ig .cr{display:flex;gap:10px;align-items:flex-start}
+.ig .arr{font-size:9px;margin-right:3px;vertical-align:1px}
+.ig .arr.dn{color:var(--color-bad)}
+.ig .arr.up{color:var(--color-ok)}
+.ig .ok{color:var(--color-ok)}
+.ig td.lead{font-weight:var(--cds-font-weight-medium)}
+.ig .scroll table th:first-child,.ig .scroll table td:first-child{position:sticky;left:0;z-index:1;background:var(--color-panel)}
+@media (max-width:640px){
+.ig{gap:var(--cds-gap-md)}
+.ig .card{padding:12px}
+.ig .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ig .tile .v{font-size:1.5rem;white-space:normal}
+.ig .split{font-size:12px}
+.ig h1{font-size:1.75rem}
+.ig .period{font-size:1rem}
+.ig .grid2{grid-template-columns:1fr}
+.ig table{font-size:13px}
+.ig th,.ig td{padding:5px 6px}
+.ig .chart{min-height:200px}
+}
+.ig .bar{height:10px;border-radius:3px;background:var(--color-border-line);overflow:hidden;margin-top:6px}
+.ig .bar i{display:block;height:100%;background:var(--color-ok)}
+.ig .take{margin:0;font-size:var(--cds-font-size-heading);line-height:1.45;max-width:62em}
+.ig .take b{font-variant-numeric:tabular-nums}
+.ig td.l,.ig th.l{text-align:left}
+.ig td.wr{white-space:normal;min-width:12em}
+.ig .fbar{display:block;height:14px;border-radius:3px;min-width:2px}
+.ig td.fb{width:55%;min-width:8em}
+.ig .chip{display:inline-block;padding:1px 7px;border-radius:9px;font-size:var(--cds-font-size-caption);border:1px solid var(--color-bad);color:var(--color-bad);white-space:nowrap}
+.ig .note{margin:0 0 var(--cds-gap-sm);max-width:62em}
+.ig tr.cur td{font-weight:var(--cds-font-weight-medium)}
+.ig .empty{padding:12px 7px;color:var(--color-fg-muted);text-align:left}
+
+
+.top{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);align-items:center;justify-content:space-between;margin:0 0 var(--cds-gap-lg);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.top h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0;line-height:1.1}
+.tabs{display:flex;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);overflow:hidden;background:var(--color-panel)}
+.tabs button{font:inherit;font-size:var(--cds-font-size-body);padding:10px 18px;min-height:44px;border:0;background:transparent;color:var(--color-fg-muted);cursor:pointer}
+.tabs button+button{border-left:1px solid var(--color-border-line)}
+.tabs button[aria-selected=true]{background:var(--color-fg);color:var(--color-bg);font-weight:var(--cds-font-weight-medium)}
+.tabs button:focus-visible{outline:2px solid var(--color-fg);outline-offset:-4px}
+.ig .split b,.ig .take b{white-space:nowrap}
+.eb .tabt,.ig .tabt{font-family:var(--font-anthropic-serif);font-weight:400;font-size:1.5rem;margin:0;line-height:1.15}
+.eb .period{margin:4px 0 0;color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
+.eb .row{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);align-items:center;justify-content:space-between}
+@media (max-width:640px){.tabs{width:100%}.tabs button{flex:1;padding:10px 6px}.eb .grid2{grid-template-columns:1fr}.eb .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.eb .card{padding:12px}.eb .tile .v{font-size:1.4rem;white-space:normal}.eb .dm-sec{padding-left:10px}}
+@media print{.eb-tab[hidden]{display:block!important}}
+</style>
+</head>
+<body>
+<div class='wrap'>
+<p id='state'>Загружаю данные…</p>
+<div id='app' hidden>
+<div class='top' lang='ru'><h1>ЭБ50 дэшборд</h1><div class='tabs' role='tablist' aria-label='Разделы'><button type='button' role='tab' id='tab-all' data-tab='all' aria-controls='all' aria-selected='true'>Вся воронка</button><button type='button' role='tab' id='tab-instagram' data-tab='instagram' aria-controls='instagram' aria-selected='false'>Instagram</button><button type='button' role='tab' id='tab-avito' data-tab='avito' aria-controls='avito' aria-selected='false'>Авито</button></div></div>
+<section class='eb-tab' id='all' role='tabpanel' aria-labelledby='tab-all'>
+<div class="eb">
+  <header id="head"><div class="row"><div><h2 class="tabt">Вся воронка 50</h2><p class="period" data-draw="f-period" data-source="stamp">—</p></div><select class="dash-select" data-draw="f-monthSel" data-source="f_months" aria-label="Месяц"></select></div><p class="lead" data-read lang="ru">За месяц в воронку пришло <b data-draw="t-leads" data-source="f_totals" data-field="leads" data-row="0">—</b> заявок с потенциалом <b data-draw="t-pot" data-source="f_totals" data-field="potential" data-row="0">—</b>. Больше всего заявок дал <b data-draw="t-topn" data-source="f_bySource" data-field="source" data-row="0">—</b>, а больше всего потенциальных денег — <b data-draw="t-topsum" data-source="f_bySource" data-field="source">—</b>. Менеджеры ДМ передали в 50-ю <b data-draw="t-dmn" data-source="f_totals" data-field="dmLeads" data-row="0">—</b> сделок на <b data-draw="t-dms" data-source="f_totals" data-field="dmPotential" data-row="0">—</b>, из них уже оплачено <b data-draw="t-dmsold" data-source="f_totals" data-field="dmSoldSum" data-row="0">—</b>.</p></header>
+
+  <section class="tiles" id="kpi">
+    <div class="card tile" id="kpi-leads" data-embeddable><div class="k">Заявок за месяц</div><div class="v" data-draw="k-leads" data-source="f_totals" data-field="leads" data-row="0">—</div><div class="s">созданы в воронке 50 или переданы в неё</div></div>
+    <div class="card tile" id="kpi-pot" data-embeddable><div class="k">Потенциал в заявках</div><div class="v" data-draw="k-pot" data-source="f_totals" data-field="potential" data-row="0">—</div><div class="s">сумма полей «Сумма» сделок</div></div>
+    <div class="card tile" id="kpi-sold" data-embeddable><div class="k">Продано из заявок месяца</div><div class="v" data-draw="k-sold" data-source="f_totals" data-field="soldSum" data-row="0">—</div><div class="s"><span data-draw="k-soldn" data-source="f_totals" data-field="sold" data-row="0">—</span> сделок оплачено или закрыто успешно</div></div>
+    <div class="card tile accent" id="kpi-dm" data-embeddable><div class="k">Передано из ДМ</div><div class="v" data-draw="k-dm" data-source="f_totals" data-field="dmPotential" data-row="0">—</div><div class="s"><span data-draw="k-dmn" data-source="f_totals" data-field="dmLeads" data-row="0">—</span> сделок, плюс <span data-draw="k-avn" data-source="f_totals" data-field="avitoBot" data-row="0">—</span> с Авито ботом</div></div>
+    <div class="card tile" id="kpi-rev" data-embeddable><div class="k">Выручка месяца (по Битриксу)</div><div class="v" data-draw="k-rev" data-source="f_revTotal" data-field="total" data-row="0">—</div><div class="s">из них реальных оплат <span data-draw="k-real" data-source="f_revTotal" data-field="real" data-row="0">—</span></div></div>
+  </section>
+
+  <section class="grid2" id="sources">
+    <div class="card" id="src-count" data-embeddable>
+      <h2>Откуда пришли заявки</h2>
+      <div class="chart" data-draw="ch-src" data-source="f_bySource" role="img" aria-label="Число заявок по источникам"></div>
+      <p class="note">Число заявок по источнику. Подсказка — потенциал и сколько продано.</p>
+    </div>
+    <div class="card" id="src-money" data-embeddable>
+      <h2>Где деньги: потенциал и продано</h2>
+      <div class="chart" data-draw="ch-money" data-source="f_bySource" role="img" aria-label="Потенциал и продано по источникам"></div>
+      <div class="legend"><span><i style="background:var(--cds-chart-muted)"></i>Потенциал в заявках</span><span><i data-draw="lg-sold"></i>Продано</span></div>
+    </div>
+  </section>
+
+  <section class="card" id="src-table" data-embeddable>
+    <h2>Источники: итоги по заявкам месяца</h2>
+    <div class="tw">
+      <table data-source="f_bySource" data-row-key="source">
+        <thead><tr><th data-field="source">Источник</th><th class="n" data-field="leads">Заявок</th><th class="n" data-field="potential">Потенциал, ₽</th><th class="n" data-field="open">В работе</th><th class="n" data-field="sold">Продано</th><th class="n" data-field="soldSum">Продано, ₽</th><th class="n" data-field="lost">Провал</th><th class="n" data-field="notclient">Не клиент</th><th class="n" data-field="conv">Конверсия в продажу</th></tr></thead>
+        <tbody data-draw="tb-src"></tbody>
+      </table>
+    </div>
+    <p class="note">«Не клиент» — подрядчики и розница (1–2 шт.). Конверсия — проданные к числу заявок без «не клиентов». Instagram и формы с сайта дают много пустых заявок: большинство из них закрыто в провал.</p>
+  </section>
+
+  <section class="dm-sec" id="dm">
+    <h2>Передачи из ДМ в воронку 50</h2>
+    <p class="lead" data-read lang="ru">Сделки, которые менеджеры «Доходных Материалов» перенесли в 50-ю из своих воронок (1. Входящие продажи, 33. Instagram ДМ, ВКонтакте ДМ) или создали прямо в 50-й. Авито-заявки, которые переносит бот, показаны отдельно.</p>
+    <div class="tiles" style="margin-top: var(--cds-gap-md)">
+      <div class="card tile" id="dm-n" data-embeddable><div class="k">Передано сделок</div><div class="v" data-draw="dm-k-n" data-source="f_totals" data-field="dmLeads" data-row="0">—</div><div class="s">за месяц</div></div>
+      <div class="card tile" id="dm-pot" data-embeddable><div class="k">Потенциал переданного</div><div class="v" data-draw="dm-k-pot" data-source="f_totals" data-field="dmPotential" data-row="0">—</div><div class="s">сумма в сделках сейчас</div></div>
+      <div class="card tile" id="dm-sold" data-embeddable><div class="k">Уже оплачено</div><div class="v" data-draw="dm-k-sold" data-source="f_totals" data-field="dmSoldSum" data-row="0">—</div><div class="s"><span data-draw="dm-k-soldn" data-source="f_totals" data-field="dmSold" data-row="0">—</span> сделки</div></div>
+      <div class="card tile" id="dm-av" data-embeddable><div class="k">Авито, перенос ботом</div><div class="v" data-draw="dm-k-av" data-source="f_totals" data-field="avitoBot" data-row="0">—</div><div class="s">переведены роботом из воронки Авито ДМ</div></div>
+    </div>
+    <div class="grid2" style="margin-top: var(--cds-gap-md)">
+      <div class="card" id="dm-who" data-embeddable>
+        <h2>Кто передал</h2>
+        <div class="chart" data-draw="ch-dmwho" data-source="f_dmBy" role="img" aria-label="Передачи из ДМ по сотрудникам"></div>
+        <p class="note">Битрикс не отдаёт автора переноса через API. «Подтверждено» — перенос видел РОП в момент события; «вероятно» — сотрудник создал сделку в воронке ДМ и через минуты она ушла в 50; остальное — «не установлен» (переносы из Instagram ДМ и ВКонтакте ДМ).</p>
+      </div>
+      <div class="card" id="dm-from" data-embeddable>
+        <h2>Из какой воронки</h2>
+        <div class="chart" data-draw="ch-dmfrom" data-source="f_dmFunnel" role="img" aria-label="Передачи из ДМ по исходной воронке"></div>
+      </div>
+    </div>
+    <div class="card" id="dm-table" style="margin-top: var(--cds-gap-md)" data-embeddable>
+      <h2>Все переданные сделки</h2>
+      <div class="tw">
+        <table data-source="f_dmRows" data-row-key="id">
+          <thead><tr><th data-field="created">Дата</th><th data-field="client">Клиент · сделка</th><th data-field="from_funnel">Откуда</th><th data-field="handed_by">Кто передал</th><th data-field="confidence">Уверенность</th><th data-field="stage">Этап сейчас</th><th data-field="manager">Ведёт</th><th class="n" data-field="amount">Сумма, ₽</th></tr></thead>
+          <tbody data-draw="tb-dm"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid2" id="rev">
+    <div class="card" id="rev-src" data-embeddable>
+      <h2>Выручка месяца по источникам</h2>
+      <div class="chart" data-draw="ch-rev" data-source="f_revBySource" role="img" aria-label="Выручка месяца по источникам и типу денег"></div>
+      <div class="legend" data-draw="lg-rev"></div>
+      <p class="note">Все выигранные сделки и сделки на этапах «Оплата получена», «Сдан тираж», «Постпродажа», а не только заявки этого месяца. «Задним числом» — суммы, проставленные в старых сделках при закрытии.</p>
+    </div>
+    <div class="card" id="weekly" data-embeddable>
+      <h2>Заявки по неделям</h2>
+      <div class="chart" data-draw="ch-week" data-source="f_weekly" role="img" aria-label="Заявки по неделям месяца по источникам"></div>
+      <div class="legend" data-draw="lg-week"></div>
+    </div>
+  </section>
+
+  <section class="card" id="managers" data-embeddable>
+    <h2>Кто ведёт заявки месяца</h2>
+    <div class="tw">
+      <table data-source="f_byManager" data-row-key="manager">
+        <thead><tr><th data-field="manager">Ответственный</th><th class="n" data-field="leads">Заявок</th><th class="n" data-field="open">В работе</th><th class="n" data-field="openSum">В работе, ₽</th><th class="n" data-field="sold">Продано</th><th class="n" data-field="soldSum">Продано, ₽</th><th class="n" data-field="lost">Провал</th></tr></thead>
+        <tbody data-draw="tb-man"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="all-leads" data-embeddable>
+    <h2>Все заявки месяца</h2>
+    <div class="toolbar">
+      <select class="dash-select" data-draw="sel-src" aria-label="Источник" data-source="f_month"></select>
+      <span class="note" style="margin:0">Ссылки ведут в карточку сделки в Битриксе.</span>
+    </div>
+    <div class="tw" style="max-height: 520px; overflow-y: auto">
+      <table data-source="f_month" data-row-key="id">
+        <thead><tr><th data-field="created">Дата</th><th data-field="client">Клиент · сделка</th><th data-field="source">Источник</th><th data-field="stage">Этап</th><th data-field="manager">Ведёт</th><th class="n" data-field="amount">Сумма, ₽</th></tr></thead>
+        <tbody data-draw="tb-all"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details id="method">
+    <summary>Как посчитано</summary>
+    <ul data-read lang="ru">
+      <li>Заявки месяца — сделки воронки 50, созданные в этом месяце, плюс сделки, перенесённые в 50 из других воронок. Тестовая сделка не учтена. Данные есть с декабря 2026.</li>
+      <li>Источник берётся из поля «Источник» сделки: Instagram ЭБ, Telegram и MAX через Wazzup, CRM-формы и сайт, звонок. Сделки без источника — повторные клиенты, заведённые вручную.</li>
+      <li>«Передача из ДМ» — сделка пришла переносом из воронок ДМ (история смены воронки в Битриксе) или создана в 50 сотрудником ДМ. Автора переноса Битрикс через API не отдаёт, поэтому где он не подтверждён — «не установлен».</li>
+      <li>Потенциал — текущее значение поля «Сумма»; у многих заявок там заглушка 900 ₽ (минимальный заказ DTF 1 м) или 0.</li>
+      <li>Выручка месяца — успешные сделки по дате закрытия и сделки на этапах оплаты по дате первой оплаты. Сделки с суммой 0 не входят. «Реальная оплата» — сделка прошла этап «Оплата получена»; «без подтверждения» — закрыта успешно без этого этапа.</li>
+    </ul>
+  </details>
+</div>
+</section>
+<section class='eb-tab' id='instagram' role='tabpanel' aria-labelledby='tab-instagram' hidden>
+<div class='ig' lang='ru'>
+<header><div class='row'><div><h2 class='tabt'>Instagram @estbrand.ru</h2><p class='period' data-draw='i-period' data-source='stamp'>—</p></div><select class='dash-select' data-draw='i-monthSel' data-source='i_months' aria-label='Месяц'></select></div></header>
+<p class='take' id='i-takeaway'>Написали в Direct <b data-draw='i-k-people' data-source='i_kpi' data-field='people' data-row='0'>—</b> человек, из них с настоящей заявкой — <b data-draw='i-k-leads' data-source='i_kpi' data-field='leads' data-row='0'>—</b>. Телефон оставили <b data-draw='i-k-phone' data-source='i_kpi' data-field='phone' data-row='0'>—</b>, с менеджером связались <b data-draw='i-k-l1' data-source='i_kpi' data-field='l1' data-row='0'>—</b>, счёт получили <b data-draw='i-k-l3' data-source='i_kpi' data-field='l3' data-row='0'>—</b>, оплатили <b data-draw='i-k-paid_n' data-source='i_kpi' data-field='paid_n' data-row='0'>—</b>.</p>
+
+<section id='i-kpi-leads'>
+<p class='grp'>1. Заявки из Direct @estbrand.ru</p>
+<div class='tiles'>
+<div class='card tile' id='i-t-deals'><span class='muted'>Обращения в Битриксе</span><span class='v' data-draw='i-k-deals' data-source='i_kpi' data-field='deals' data-row='0'>—</span><span class='split'>автоответ на комментарий сработал у <b data-draw='i-k-cp' data-source='i_kpi' data-field='cp' data-row='0'>—</b> человек</span></div>
+<div class='card tile' id='i-t-leads'><span class='muted'>Настоящие заявки</span><span class='v' data-draw='i-k-leads' data-source='i_kpi' data-field='leads' data-row='0'>—</span><span class='split'>это <b data-draw='i-k-lead_share' data-source='i_kpi' data-field='lead_share' data-row='0'>—</b> обращений</span><span class='split muted'>ещё <b data-draw='i-k-retail' data-source='i_kpi' data-field='retail' data-row='0'>—</b> — розница, 1–2 шт</span></div>
+<div class='card tile' id='i-t-empty'><span class='muted'>Без подробностей</span><span class='v' data-draw='i-k-nodetail' data-source='i_kpi' data-field='nodetail' data-row='0'>—</span><span class='split'>ответ бота не дошёл: <b data-draw='i-k-undelivered' data-source='i_kpi' data-field='undelivered' data-row='0'>—</b></span><span class='split muted'>прислали только «Расчёт» или общий вопрос</span></div>
+<div class='card tile' id='i-t-phone'><span class='muted'>Дали телефон</span><span class='v' data-draw='i-k-phone' data-source='i_kpi' data-field='phone' data-row='0'>—</span><span class='split'>менеджер на связи: <b data-draw='i-k-l1' data-source='i_kpi' data-field='l1' data-row='0'>—</b></span></div>
+<div class='card tile' id='i-t-paid'><span class='muted'>Оплачено</span><span class='v' data-draw='i-k-paid_sum' data-source='i_kpi' data-field='paid_sum' data-row='0'>—</span><span class='split'><b data-draw='i-k-paid_n' data-source='i_kpi' data-field='paid_n' data-row='0'>—</b> оплат</span></div>
+<div class='card tile' id='i-t-cpl'><span class='muted'>Цена одной заявки</span><span class='v' data-draw='i-k-cpl' data-source='i_kpi' data-field='cpl' data-row='0'>—</span><span class='split'>расходы на продвижение <b data-draw='i-k-cost' data-source='i_kpi' data-field='cost' data-row='0'>—</b></span><span class='split muted'>50 000 ₽ в месяц, текущий — по прошедшим дням</span></div>
+<div class='card tile' id='i-t-dm'><span class='muted'>Пришли из Instagram ДМ</span><span class='v' data-draw='i-k-dm_deals' data-source='i_kpi' data-field='dm_deals' data-row='0'>—</span><span class='split'>заявок <b data-draw='i-k-dm_leads' data-source='i_kpi' data-field='dm_leads' data-row='0'>—</b> · оплачено <b data-draw='i-k-dm_paid_sum' data-source='i_kpi' data-field='dm_paid_sum' data-row='0'>—</b></span><span class='split muted'>передали из @rdmkit.ru в воронку 50, в другие цифры не входят</span></div>
+</div>
+</section>
+
+<section id='i-kpi-insta'>
+<p class='grp'>2. Аккаунт и ролики</p>
+<div class='tiles'>
+<div class='card tile' id='i-t-views'><span class='muted'>Просмотры роликов месяца</span><span class='v' data-draw='i-k-views' data-source='i_kpi' data-field='views' data-row='0'>—</span><span class='split'>в среднем <b data-draw='i-k-vpr' data-source='i_kpi' data-field='vpr' data-row='0'>—</b> на ролик</span></div>
+<div class='card tile' id='i-t-reels'><span class='muted'>Вышло роликов</span><span class='v' data-draw='i-k-reels' data-source='i_kpi' data-field='reels' data-row='0'>—</span><span class='split'>лайков <b data-draw='i-k-likes' data-source='i_kpi' data-field='likes' data-row='0'>—</b> · комментариев <b data-draw='i-k-comments' data-source='i_kpi' data-field='comments' data-row='0'>—</b></span></div>
+<div class='card tile' id='i-t-fol'><span class='muted'>Подписчики на конец периода</span><span class='v' data-draw='i-k-followers' data-source='i_kpi' data-field='followers' data-row='0'>—</span><span class='split'>к прошлому замеру <b data-draw='i-k-fol_change' data-source='i_kpi' data-field='fol_change' data-row='0'>—</b></span></div>
+</div>
+</section>
+
+<section class='card' id='i-funnel'>
+<h2>3. Воронка заявок месяца</h2>
+<p class='muted note'>Заявки считаются по месяцу, когда человек написал. Этап засчитан, если сделка на нём была, даже если потом её закрыли.</p>
+<div class='scroll'><table data-source='i_funnel' data-row-key='step'>
+<thead><tr><th data-field='step'>Шаг</th><th data-field='n'>Человек</th><th data-field='share'>От заявок</th><th class='l'></th></tr></thead>
+<tbody data-draw='i-funnelRows'></tbody></table></div>
+</section>
+
+<section class='card' id='i-daily'>
+<h2>4. Обращения по дням</h2>
+<div class='key' data-draw='i-keyDaily'></div>
+<div class='chart' data-draw='i-dDaily' data-source='i_daily_m'></div>
+</section>
+
+<section class='card' id='i-work'>
+<h2>5. Заявки в работе сейчас</h2>
+<p class='muted note'>Открытые заявки за все месяцы. «Ждёт ответа» — последним в Instagram писал клиент. Менеджер мог ответить в MAX или по телефону, здесь этого не видно.</p>
+<div class='scroll'><table data-source='i_open_now' data-row-key='deal'>
+<thead><tr><th data-field='client'>Сделка</th><th class='l' data-field='stage'>Этап</th><th data-field='amount'>Сумма</th><th data-field='manager'>Менеджер</th><th data-field='last_msg'>Последнее сообщение</th></tr></thead>
+<tbody data-draw='i-workRows'></tbody></table></div>
+</section>
+
+<section class='card' id='i-leads-list'>
+<h2>6. Все заявки месяца и что с ними стало</h2>
+<div class='scroll'><table data-source='i_leads_m' data-row-key='deal'>
+<thead><tr><th data-field='client'>Сделка</th><th data-field='created'>Написал</th><th data-field='phone'>Телефон</th><th class='l' data-field='stage'>Где сейчас</th><th data-field='amount'>Сумма</th><th data-field='manager'>Менеджер</th></tr></thead>
+<tbody data-draw='i-leadRows'></tbody></table></div>
+</section>
+
+<section class='card' id='i-compare'>
+<h2>7. Месяц к месяцу</h2>
+<p class='muted note'>Сентябрь неполный: Direct подключили к Битриксу 17.09. Текущий месяц — по сегодняшний день.</p>
+<div class='scroll'><table data-source='i_month_compare' data-row-key='month'>
+<thead><tr><th data-field='month'>Месяц</th><th data-field='reels'>Ролики</th><th data-field='views'>Просмотры</th><th data-field='cp'>Автоответ</th><th data-field='deals'>Обращения</th><th data-field='leads'>Заявки</th><th data-field='lead_share'>Доля заявок</th><th data-field='phone'>Телефон</th><th data-field='l1'>На связи</th><th data-field='l2'>Бриф, КП</th><th data-field='l3'>Счёт</th><th data-field='paid_n'>Оплаты</th><th data-field='cpl'>Цена заявки</th></tr></thead>
+<tbody data-draw='i-cmpRows'></tbody></table></div>
+</section>
+
+<section class='card' id='i-reels'>
+<h2>8. Ролики месяца</h2>
+<p class='muted note'>«Заявок за 3 дня» — сколько заявок пришло в день выхода и два дня после. Это верхняя оценка: Instagram не показывает, с какого ролика пришёл человек.</p>
+<div class='scroll'><table data-source='i_reels_m' data-row-key='code'>
+<thead><tr><th data-field='title'>Ролик</th><th data-field='published'>Вышел</th><th data-field='views'>Просмотры</th><th data-field='likes'>Лайки</th><th data-field='comments'>Комментарии</th><th data-field='leads3'>Заявок за 3 дня</th></tr></thead>
+<tbody data-draw='i-reelRows'></tbody></table></div>
+</section>
+
+<details id='i-defs'><summary class='muted'>Как считаем и чего здесь нет</summary>
+<div class='muted'>
+<p><b>Настоящая заявка</b> — человек назвал, что хочет напечатать. Просьбы продать принтер, поставщики, конкурс и жалобы сюда не входят. Разбор сделан по переписке.</p>
+<p><b>Ответ бота не дошёл</b> — Instagram отклонил сообщение Савелия, и человек больше не писал. Автоответ ChatPlace при этом он мог получить.</p>
+<p><b>Оплачено</b> — сделка на этапе «Оплата получена» или дальше, и сумма больше нуля. Успешные сделки с суммой 0 в оплаты не входят.</p>
+<p><b>Чего нет</b> — охвата, сохранений, переходов в профиль и отписок. Instagram отдаёт их только после разрешения на статистику в ChatPlace. Кто пришёл из Instagram сразу в Telegram или MAX, тоже не виден.</p>
+</div></details>
+</div>
+</section>
+<section class='eb-tab' id='avito' role='tabpanel' aria-labelledby='tab-avito' hidden>
+<div class='ig' lang='ru'>
+<header><div class='row'><div><h2 class='tabt'>Авито</h2><p class='period' data-draw='a-period' data-source='stamp'>—</p></div><select class='dash-select' data-draw='a-monthSel' data-source='a_months' aria-label='Месяц'></select></div></header>
+<p class='take' id='a-takeaway'>С Авито обратились <b data-draw='a-k-deals' data-source='a_kpi' data-field='deals' data-row='0'>—</b> человек, из них с настоящей заявкой — <b data-draw='a-k-leads' data-source='a_kpi' data-field='leads' data-row='0'>—</b>. Телефон оставили <b data-draw='a-k-phone' data-source='a_kpi' data-field='phone' data-row='0'>—</b>, с менеджером связались <b data-draw='a-k-l1' data-source='a_kpi' data-field='l1' data-row='0'>—</b>, счёт получили <b data-draw='a-k-l3' data-source='a_kpi' data-field='l3' data-row='0'>—</b>, оплатили <b data-draw='a-k-paid_n' data-source='a_kpi' data-field='paid_n' data-row='0'>—</b>.</p>
+
+<section id='a-kpi-leads'>
+<p class='grp'>1. Заявки с Авито</p>
+<div class='tiles'>
+<div class='card tile' id='a-t-deals'><span class='muted'>Обращения в воронке 50</span><span class='v' data-draw='a-k-deals' data-source='a_kpi' data-field='deals' data-row='0'>—</span><span class='split'>с объявлений на аккаунте ДМ <b data-draw='a-k-from_dm' data-source='a_kpi' data-field='from_dm' data-row='0'>—</b></span><span class='split'>с профиля ЭБ <b data-draw='a-k-from_eb' data-source='a_kpi' data-field='from_eb' data-row='0'>—</b> · написали в Telegram или MAX <b data-draw='a-k-from_tg' data-source='a_kpi' data-field='from_tg' data-row='0'>—</b></span></div>
+<div class='card tile' id='a-t-leads'><span class='muted'>Настоящие заявки</span><span class='v' data-draw='a-k-leads' data-source='a_kpi' data-field='leads' data-row='0'>—</span><span class='split'>это <b data-draw='a-k-lead_share' data-source='a_kpi' data-field='lead_share' data-row='0'>—</b> обращений</span><span class='split muted'>ещё <b data-draw='a-k-retail' data-source='a_kpi' data-field='retail' data-row='0'>—</b> — розница, 1–2 шт</span></div>
+<div class='card tile' id='a-t-empty'><span class='muted'>Без подробностей</span><span class='v' data-draw='a-k-nodetail' data-source='a_kpi' data-field='nodetail' data-row='0'>—</span><span class='split muted'>написали только «Расчёт» или открыли пустой чат</span></div>
+<div class='card tile' id='a-t-phone'><span class='muted'>Дали телефон</span><span class='v' data-draw='a-k-phone' data-source='a_kpi' data-field='phone' data-row='0'>—</span><span class='split'>менеджер на связи: <b data-draw='a-k-l1' data-source='a_kpi' data-field='l1' data-row='0'>—</b></span></div>
+<div class='card tile' id='a-t-paid'><span class='muted'>Оплачено</span><span class='v' data-draw='a-k-paid_sum' data-source='a_kpi' data-field='paid_sum' data-row='0'>—</span><span class='split'><b data-draw='a-k-paid_n' data-source='a_kpi' data-field='paid_n' data-row='0'>—</b> оплат</span><span class='split muted'>закрыто успешно с суммой 0: <b data-draw='a-k-zero' data-source='a_kpi' data-field='zero' data-row='0'>—</b></span></div>
+<div class='card tile' id='a-t-cpl'><span class='muted'>Цена одной заявки</span><span class='v' data-draw='a-k-cpl' data-source='a_kpi' data-field='cpl' data-row='0'>—</span><span class='split muted'>расходы на объявления, делённые на заявки с аккаунта ДМ</span></div>
+</div>
+</section>
+
+<section id='a-kpi-ads'>
+<p class='grp'>2. Объявления услуг ЭБ на аккаунте ДМ</p>
+<div class='tiles'>
+<div class='card tile' id='a-t-views'><span class='muted'>Просмотры</span><span class='v' data-draw='a-k-views' data-source='a_kpi' data-field='views' data-row='0'>—</span><span class='split'>добавили в избранное <b data-draw='a-k-favorites' data-source='a_kpi' data-field='favorites' data-row='0'>—</b></span></div>
+<div class='card tile' id='a-t-contacts'><span class='muted'>Контакты</span><span class='v' data-draw='a-k-contacts' data-source='a_kpi' data-field='contacts' data-row='0'>—</span><span class='split'>это <b data-draw='a-k-conv' data-source='a_kpi' data-field='conv' data-row='0'>—</b> просмотров</span></div>
+<div class='card tile' id='a-t-cost'><span class='muted'>Расходы</span><span class='v' data-draw='a-k-cost' data-source='a_kpi' data-field='cost' data-row='0'>—</span><span class='split'>размещение <b data-draw='a-k-placement' data-source='a_kpi' data-field='placement' data-row='0'>—</b> · продвижение <b data-draw='a-k-promotion' data-source='a_kpi' data-field='promotion' data-row='0'>—</b></span></div>
+<div class='card tile' id='a-t-cpc'><span class='muted'>Цена контакта</span><span class='v' data-draw='a-k-cpc' data-source='a_kpi' data-field='cpc' data-row='0'>—</span><span class='split muted'>по данным Авито</span></div>
+</div>
+</section>
+
+<section class='card' id='a-funnel'>
+<h2>3. Воронка заявок месяца</h2>
+<p class='muted note'>Заявки считаются по месяцу, когда человек написал. Этап засчитан, если сделка на нём была, даже если потом её закрыли.</p>
+<div class='scroll'><table data-source='a_funnel' data-row-key='step'>
+<thead><tr><th data-field='step'>Шаг</th><th data-field='n'>Человек</th><th data-field='share'>От заявок</th><th class='l'></th></tr></thead>
+<tbody data-draw='a-funnelRows'></tbody></table></div>
+</section>
+
+<div class='grid2'>
+<section class='card' id='a-daily'>
+<h2>4. Обращения по дням</h2>
+<div class='key' data-draw='a-keyDaily'></div>
+<div class='chart' data-draw='a-dDaily' data-source='a_daily'></div>
+</section>
+<section class='card' id='a-viewsDaily'>
+<h2>5. Просмотры и контакты по дням</h2>
+<div class='key' data-draw='a-keyViews'></div>
+<div class='chart' data-draw='a-dViews' data-source='a_daily'></div>
+</section>
+</div>
+
+<section class='card' id='a-work'>
+<h2>6. Заявки в работе сейчас</h2>
+<p class='muted note'>Открытые заявки за все месяцы. «Ждёт ответа» — последним в чате писал клиент. Менеджер мог ответить в MAX или по телефону, здесь этого не видно.</p>
+<div class='scroll'><table data-source='a_open' data-row-key='deal'>
+<thead><tr><th data-field='client'>Сделка</th><th class='l' data-field='stage'>Этап</th><th data-field='amount'>Сумма</th><th data-field='manager'>Менеджер</th><th data-field='last_msg'>Последнее сообщение</th></tr></thead>
+<tbody data-draw='a-workRows'></tbody></table></div>
+</section>
+
+<section class='card' id='a-leads-list'>
+<h2>7. Все обращения месяца и что с ними стало</h2>
+<div class='scroll'><table data-source='a_leads' data-row-key='deal'>
+<thead><tr><th data-field='client'>Сделка</th><th class='l' data-field='type'>Тип</th><th data-field='created'>Написал</th><th data-field='phone'>Телефон</th><th class='l' data-field='stage'>Где сейчас</th><th data-field='amount'>Сумма</th><th data-field='manager'>Менеджер</th></tr></thead>
+<tbody data-draw='a-leadRows'></tbody></table></div>
+</section>
+
+<section class='card' id='a-compare'>
+<h2>8. Месяц к месяцу</h2>
+<p class='muted note'>Сентябрь — с 17.09. Объявления услуг с расходами и статистикой идут со 2 декабря 2026, за прошлые месяцы этих данных нет.</p>
+<div class='scroll'><table data-source='a_compare' data-row-key='month'>
+<thead><tr><th data-field='month'>Месяц</th><th data-field='views'>Просмотры</th><th data-field='contacts'>Контакты</th><th data-field='cost'>Расходы</th><th data-field='deals'>Обращения</th><th data-field='leads'>Заявки</th><th data-field='lead_share'>Доля заявок</th><th data-field='phone'>Телефон</th><th data-field='l1'>На связи</th><th data-field='l2'>Бриф, КП</th><th data-field='l3'>Счёт</th><th data-field='paid_n'>Оплаты</th><th data-field='cpl'>Цена заявки</th></tr></thead>
+<tbody data-draw='a-cmpRows'></tbody></table></div>
+</section>
+
+<section class='card' id='a-ads'>
+<h2>9. Объявления месяца</h2>
+<div class='scroll'><table data-source='a_ads' data-row-key='item'>
+<thead><tr><th data-field='title'>Объявление</th><th data-field='published'>Вышло</th><th data-field='views'>Просмотры</th><th data-field='contacts'>Контакты</th><th data-field='favorites'>Избранное</th><th data-field='conv'>В контакт</th></tr></thead>
+<tbody data-draw='a-adRows'></tbody></table></div>
+</section>
+
+<details id='a-defs'><summary class='muted'>Как считаем и чего здесь нет</summary>
+<div class='muted'>
+<p><b>Обращения</b> — сделки воронки 50 из чатов Авито и сделки, где менеджер написал «Авито» в названии.</p>
+<p><b>Настоящая заявка</b> — человек назвал, что хочет напечатать. Розница на 1–2 шт, соискатели, поставщики и подрядчики сюда не входят. Разбор сделан по переписке.</p>
+<p><b>Оплачено</b> — сделка на этапе «Оплата получена» или дальше, и сумма больше нуля.</p>
+<p><b>Сумма 8, 45 или 49 ₽</b> — цена из объявления, её ставит Авито, это не сумма заказа.</p>
+<p><b>Чего нет</b> — просмотров и расходов собственного профиля ЭБ на Авито: к нему нет доступа для выгрузки. Клиент, который увидел объявление и написал в Telegram или MAX без слова «Авито» в сделке, тоже не виден.</p>
+</div></details>
+</div>
+</section>
+</div>
+</div>
+<script src='d3.min.js'></script>
+<script>
+{
+  // Данные лежат в data/*.csv, их каждый вечер обновляет агент «ЭБ50 дэшборд»
+  const FILES = ['f_leads', 'f_rev', 'ig_leads', 'ig_chatplace', 'ig_reels', 'ig_account', 'ig_costs', 'av_leads', 'av_stats', 'av_spend', 'av_ads', 'stamp'];
+  const DS = {}, CALC = {}, RES = {}, DRAW = {}, params = {};
+  const parseCSV = (text) => { const rows = d3.csvParse(text); delete rows.columns; return rows; };
+  const paint = () => document.querySelectorAll('[data-draw]').forEach((el) => { if (el.closest('[hidden]')) return; const f = DRAW[el.getAttribute('data-draw')]; if (f) { try { f(el); } catch (e) { console.error(el.getAttribute('data-draw'), e); } } });
+  const runAll = () => { for (const [id, c] of Object.entries(CALC)) { try { RES[id] = {status: 'ok', data: c.fn(...c.inputs.map((n) => n in CALC ? RES[n].data : DS[n]))}; } catch (e) { console.error(id, e); RES[id] = {status: 'error', data: null}; } } paint(); };
+  window.dash = {
+    calc: (id, c) => { CALC[id] = c; },
+    data: (id) => id in RES ? RES[id] : id in DS ? {status: 'ok', data: DS[id]} : {status: 'loading', data: []},
+    draw: (name, fn) => { if (fn) DRAW[name] = fn; else document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => DRAW[name] && DRAW[name](el)); },
+    params: () => params,
+    setParams: (p) => { Object.assign(params, p); runAll(); },
+    setLink: (id) => history.replaceState(null, '', '#' + id),
+    colors: ['#3b6fb6', '#d9822b', '#2f9e8f', '#b5476b', '#7a5cc4', '#8a8a3d'],
+  };
+  window.__start = async () => {
+    const state = document.getElementById('state');
+    try { await Promise.all(FILES.map(async (f) => { const r = await fetch('data/' + f + '.csv', {cache: 'no-store'}); if (!r.ok) throw new Error(f); DS[f] = parseCSV(await r.text()); })); }
+    catch (e) { console.error(e); state.textContent = 'Данные не загрузились. Обновите страницу.'; return; }
+    state.hidden = true; document.getElementById('app').hidden = false; runAll();
+    new MutationObserver(paint).observe(document.getElementById('app'), {subtree: true, attributes: true, attributeFilter: ['hidden']});
+    let w = innerWidth, t; addEventListener('resize', () => { if (innerWidth === w) return; w = innerWidth; clearTimeout(t); t = setTimeout(paint, 150); });
+  };
+}
+</script>
+<script>
+{
+  const pick = (all) => { const a = [...new Set(all.map((r) => r.month))].sort(), p = dash.params().mF; return a.includes(p) ? p : a[a.length - 1]; };
+  dash.calc('f_months', { title: 'Воронка 50: месяцы', description: 'Месяцы, за которые собраны заявки.', inputs: ['f_leads'], fn: (all) => [...new Set(all.map((r) => r.month))].sort().map((month) => ({ month })) });
+  dash.calc('f_month', { title: 'Воронка 50: заявки месяца', description: 'Заявки выбранного месяца.', inputs: ['f_leads'],
+    fn: (all) => { const m = pick(all); return all.filter((r) => r.month === m).map((r) => ({ ...r, amount: +r.amount || 0, url: 'https://profitm.bitrix24.ru/crm/deal/details/' + r.id + '/' })); } });
+  dash.calc('f_revm', { title: 'Воронка 50: выручка месяца, сделки', description: 'Оплаченные и успешные сделки выбранного месяца.', inputs: ['f_rev', 'f_leads'],
+    fn: (rev, all) => { const m = pick(all); return rev.filter((r) => r.month === m).map((r) => ({ ...r, amount: +r.amount || 0 })); } });
+  const MN = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'], mName = (m) => MN[+m.slice(5, 7) - 1] + ' ' + m.slice(0, 4);
+  dash.draw('f-monthSel', (sel) => { const g = dash.data('f_months'), k = dash.data('f_month'); if (g.status !== 'ok') return;
+    sel.replaceChildren(...[...g.data].reverse().map((r) => new Option(mName(r.month), r.month))); if (k.status === 'ok' && k.data[0]) sel.value = k.data[0].month; sel.onchange = () => dash.setParams({ mF: sel.value }); });
+  dash.draw('f-period', (e) => { const g = dash.data('stamp'), k = dash.data('f_month'); if (g.status !== 'ok' || !g.data[0] || k.status !== 'ok' || !k.data[0]) { e.textContent = '—'; return; }
+    const u = g.data[0].updated_at; e.textContent = mName(k.data[0].month) + ' · данные на ' + u.slice(8, 10) + '.' + u.slice(5, 7) + ' ' + u.slice(11, 16) + ' МСК'; });
+}
+</script>
+<script>
+const num = (v) => Number(v) || 0;
+window.ebRub = (v) => d3.format(',.0f')(v).replace(/,/g, '\u202f') + '\u00a0₽';
+window.ebShort = (v) => v >= 1e6 ? d3.format('.2~f')(v/1e6).replace('.', ',') + '\u00a0млн ₽' : v >= 1e4 ? d3.format('.0f')(v/1e3) + '\u00a0тыс. ₽' : ebRub(v);
+window.ebInt = (v) => d3.format(',')(v).replace(/,/g, '\u202f');
+window.ebSrcOrder = ['Instagram ЭБ','Telegram ЭБ','Сайт и формы','Передача из ДМ','MAX ЭБ','Авито (бот ДМ)','Авито ЭБ','Повторные / вручную','Звонок','Telegram/WhatsApp ЭБ (старые линии)','Другое'];
+
+dash.calc('f_totals', { title: 'Итоги месяца', description: 'Число заявок, потенциал, продано и передачи из ДМ',
+  inputs: ['f_month'], fn: (leads) => {
+    const sold = leads.filter(r => r.status === 'Продано');
+    const dm = leads.filter(r => r.source === 'Передача из ДМ');
+    const dmSold = dm.filter(r => r.status === 'Продано');
+    return [{ leads: leads.length, potential: d3.sum(leads, r => +r.amount || 0), sold: sold.length, soldSum: d3.sum(sold, r => +r.amount || 0),
+      dmLeads: dm.length, dmPotential: d3.sum(dm, r => +r.amount || 0), dmSold: dmSold.length, dmSoldSum: d3.sum(dmSold, r => +r.amount || 0),
+      avitoBot: leads.filter(r => r.source === 'Авито (бот ДМ)').length }];
+  } });
+
+dash.calc('f_bySource', { title: 'Заявки по источникам', description: 'Сколько заявок, на какую сумму и чем закончились — по источнику',
+  inputs: ['f_month'], fn: (leads) => d3.rollups(leads, v => {
+      const sold = v.filter(r => r.status === 'Продано'); const nc = v.filter(r => r.status === 'Не клиент').length;
+      return { leads: v.length, potential: d3.sum(v, r => +r.amount || 0), open: v.filter(r => r.status === 'В работе').length,
+        sold: sold.length, soldSum: d3.sum(sold, r => +r.amount || 0), lost: v.filter(r => r.status === 'Провал').length, notclient: nc,
+        conv: (v.length - nc) ? Math.round(1000 * sold.length / (v.length - nc)) / 10 : 0 };
+    }, r => r.source).map(([source, o]) => ({ source, ...o })).sort((a, b) => b.leads - a.leads || b.potential - a.potential) });
+
+dash.calc('f_dmRows', { title: 'Сделки, переданные из ДМ', description: 'Строки заявок с источником «Передача из ДМ» и Авито через бота',
+  inputs: ['f_month'], fn: (leads) => leads.filter(r => r.source === 'Передача из ДМ' || r.source === 'Авито (бот ДМ)') });
+
+dash.calc('f_dmBy', { title: 'Передачи из ДМ по сотрудникам', description: 'Сколько сделок и на какую сумму передал каждый',
+  inputs: ['f_month'], fn: (leads) => d3.rollups(leads.filter(r => r.source === 'Передача из ДМ' || r.source === 'Авито (бот ДМ)'), v => ({
+      leads: v.length, potential: d3.sum(v, r => +r.amount || 0), sold: v.filter(r => r.status === 'Продано').length,
+      soldSum: d3.sum(v.filter(r => r.status === 'Продано'), r => +r.amount || 0), confidence: [...new Set(v.map(r => r.confidence))].join(', ') }),
+    r => r.handed_by).map(([handed_by, o]) => ({ handed_by, ...o })).sort((a, b) => b.potential - a.potential || b.leads - a.leads) });
+
+dash.calc('f_dmFunnel', { title: 'Передачи из ДМ по исходной воронке', description: 'Из какой воронки ДМ пришли сделки',
+  inputs: ['f_month'], fn: (leads) => d3.rollups(leads.filter(r => r.from_funnel), v => ({ leads: v.length, potential: d3.sum(v, r => +r.amount || 0) }),
+    r => r.from_funnel).map(([from_funnel, o]) => ({ from_funnel, ...o })).sort((a, b) => b.leads - a.leads) });
+
+dash.calc('f_revBySource', { title: 'Выручка месяца по источникам', description: 'Реальные оплаты, суммы задним числом и без подтверждения — по источнику',
+  inputs: ['f_revm'], fn: (revenue) => d3.rollups(revenue, v => ({
+      real: d3.sum(v.filter(r => r.kind === 'Реальная оплата'), r => +r.amount || 0),
+      retro: d3.sum(v.filter(r => r.kind === 'Сумма проставлена задним числом'), r => +r.amount || 0),
+      unconfirmed: d3.sum(v.filter(r => r.kind === 'Без подтверждения оплаты'), r => +r.amount || 0),
+      total: d3.sum(v, r => +r.amount || 0) }), r => r.source).map(([source, o]) => ({ source, ...o })).sort((a, b) => b.total - a.total) });
+
+dash.calc('f_revTotal', { title: 'Выручка месяца — итог', description: 'Сумма выигранных и оплаченных сделок воронки 50 за месяц',
+  inputs: ['f_revm'], fn: (revenue) => [{ total: d3.sum(revenue, r => +r.amount || 0),
+    real: d3.sum(revenue.filter(r => r.kind === 'Реальная оплата'), r => +r.amount || 0) }] });
+
+dash.calc('f_weekly', { title: 'Заявки по неделям', description: 'Число заявок по неделям месяца (пн–вс) и источнику',
+  inputs: ['f_month'], fn: (leads) => { if (!leads.length) return []; const mo = leads[0].month, first = new Date(mo + '-01T00:00:00Z'), last = d3.utcDay.offset(d3.utcMonth.offset(first, 1), -1), f = d3.utcFormat('%d.%m');
+    const wk = (d) => { let t = new Date(d + 'T00:00:00Z'); if (t < first) t = first; const s = d3.utcMonday.floor(t), e = d3.utcDay.offset(s, 6); return f(s < first ? first : s) + '–' + f(e > last ? last : e); };
+    return d3.rollups(leads, v => v.length, r => wk(r.created), r => r.source).flatMap(([week, a]) => a.map(([source, n]) => ({ week, source, n }))); } });
+
+dash.calc('f_byManager', { title: 'Заявки по ответственным', description: 'Кто ведёт заявки месяца и чем они закончились',
+  inputs: ['f_month'], fn: (leads) => d3.rollups(leads, v => {
+    const open = v.filter(r => r.status === 'В работе'); const sold = v.filter(r => r.status === 'Продано');
+    return { leads: v.length, open: open.length, openSum: d3.sum(open, r => +r.amount || 0), sold: sold.length, soldSum: d3.sum(sold, r => +r.amount || 0), lost: v.filter(r => r.status === 'Провал').length };
+  }, r => r.manager).map(([manager, o]) => ({ manager, ...o })).sort((a, b) => b.leads - a.leads) });
+</script>
+
+<script>
+const ok = (id) => { const d = dash.data(id); return d.status === 'ok' ? d.data : null; };
+const txt = (name, id, f) => dash.draw(name, (el) => { const r = ok(id); el.classList.remove('dash-skeleton'); el.textContent = r && r.length ? f(r) : '—'; });
+txt('t-leads', 'f_totals', r => ebInt(r[0].leads));
+txt('t-pot', 'f_totals', r => ebShort(r[0].potential));
+txt('t-topn', 'f_bySource', r => r[0].source);
+txt('t-topsum', 'f_bySource', r => r.slice().sort((a, b) => b.potential - a.potential)[0].source);
+txt('t-dmn', 'f_totals', r => ebInt(r[0].dmLeads));
+txt('t-dms', 'f_totals', r => ebShort(r[0].dmPotential));
+txt('t-dmsold', 'f_totals', r => ebShort(r[0].dmSoldSum));
+txt('k-leads', 'f_totals', r => ebInt(r[0].leads));
+txt('k-pot', 'f_totals', r => ebShort(r[0].potential));
+txt('k-sold', 'f_totals', r => ebShort(r[0].soldSum));
+txt('k-soldn', 'f_totals', r => ebInt(r[0].sold));
+txt('k-dm', 'f_totals', r => ebShort(r[0].dmPotential));
+txt('k-dmn', 'f_totals', r => ebInt(r[0].dmLeads));
+txt('k-avn', 'f_totals', r => ebInt(r[0].avitoBot));
+txt('k-rev', 'f_revTotal', r => ebShort(r[0].total));
+txt('k-real', 'f_revTotal', r => ebShort(r[0].real));
+txt('dm-k-n', 'f_totals', r => ebInt(r[0].dmLeads));
+txt('dm-k-pot', 'f_totals', r => ebShort(r[0].dmPotential));
+txt('dm-k-sold', 'f_totals', r => ebShort(r[0].dmSoldSum));
+txt('dm-k-soldn', 'f_totals', r => ebInt(r[0].dmSold));
+txt('dm-k-av', 'f_totals', r => ebInt(r[0].avitoBot));
+dash.draw('lg-sold', (el) => { el.style.background = dash.colors[0]; });
+
+// horizontal bars
+window.ebFit = (sel, max) => sel.each(function () { const t = d3.select(this); let s = t.text(); if (this.getComputedTextLength() <= max) return; t.append('title').text(s); while (s.length > 3 && this.getComputedTextLength() > max) { s = s.slice(0, -1); t.text(s + '…'); } });
+window.ebHBar = (el, rows, opt) => {
+  el.replaceChildren();
+  if (!rows) { el.textContent = '—'; return; }
+  if (!rows.length) { el.textContent = 'Нет данных'; return; }
+  const W = el.clientWidth || 320, rowH = 30, m = { t: 4, r: 10, b: 4 };
+  const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', opt.label);
+  const probe = svg.append('g');
+  const lw = Math.min(W * 0.45, d3.max(rows, r => { const t = probe.append('text').text(opt.name(r)); const w = t.node().getComputedTextLength(); t.remove(); return w; }) + 10);
+  const vw = d3.max(rows, r => { const t = probe.append('text').text(opt.valText(r)); const w = t.node().getComputedTextLength(); t.remove(); return w; }) + 8;
+  probe.remove();
+  const H = m.t + m.b + rows.length * rowH; svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+  const x = d3.scaleLinear().domain([0, d3.max(rows, opt.max || opt.val) || 1]).range([0, Math.max(10, W - lw - vw - m.r)]);
+  const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+  const g = svg.selectAll('g.r').data(rows).join('g').attr('class', 'r').attr('transform', (d, i) => `translate(0,${m.t + i * rowH})`);
+  g.append('text').attr('class', 'lbl').attr('x', lw - 8).attr('y', rowH / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text(opt.name).call(ebFit, lw - 10);
+  (opt.bars || [{ val: opt.val, color: dash.colors[0] }]).forEach((b, bi, arr) => {
+    const h = arr.length > 1 ? (rowH - 10) / arr.length : rowH - 10;
+    g.append('rect').attr('x', lw).attr('y', 5 + bi * h).attr('height', h - 1).attr('width', d => Math.max(0, x(b.val(d)))).attr('rx', 2).style('fill', b.color);
+  });
+  g.append('text').attr('x', d => lw + x(d3.max((opt.bars || [{ val: opt.val }]).map(b => b.val(d)))) + 6).attr('y', rowH / 2).attr('dy', '0.35em').text(opt.valText);
+  g.append('rect').attr('x', 0).attr('width', W).attr('height', rowH).style('fill', 'transparent')
+    .on('pointermove', (ev, d) => { const [px, py] = d3.pointer(ev, el); tip.style('display', null).text(opt.tip(d)); const tw = tip.node().offsetWidth; tip.style('left', Math.max(0, Math.min(px + 12, el.clientWidth - tw)) + 'px').style('top', (py + 14) + 'px'); })
+    .on('pointerleave', () => tip.style('display', 'none'));
+};
+dash.draw('ch-src', (el) => ebHBar(el, ok('f_bySource'), { label: 'Заявки по источникам', name: d => d.source, val: d => d.leads, valText: d => ebInt(d.leads),
+  tip: d => `${d.source}: ${d.leads} заявок · потенциал ${ebRub(d.potential)} · продано ${d.sold} на ${ebRub(d.soldSum)}` }));
+dash.draw('ch-money', (el) => { const r = ok('f_bySource'); ebHBar(el, r && r.slice().sort((a, b) => b.potential - a.potential), { label: 'Потенциал и продано по источникам', name: d => d.source,
+  max: d => d.potential, val: d => d.potential, valText: d => ebShort(d.potential),
+  bars: [{ val: d => d.potential, color: 'var(--cds-chart-muted)' }, { val: d => d.soldSum, color: dash.colors[0] }],
+  tip: d => `${d.source}: потенциал ${ebRub(d.potential)} · продано ${ebRub(d.soldSum)}` }); });
+dash.draw('ch-dmwho', (el) => ebHBar(el, ok('f_dmBy'), { label: 'Передачи из ДМ по сотрудникам', name: d => d.handed_by, val: d => d.leads,
+  valText: d => `${d.leads} · ${ebShort(d.potential)}`, tip: d => `${d.handed_by}: ${d.leads} сделок на ${ebRub(d.potential)}, оплачено ${ebRub(d.soldSum)} (${d.confidence})` }));
+dash.draw('ch-dmfrom', (el) => ebHBar(el, ok('f_dmFunnel'), { label: 'Передачи по исходной воронке', name: d => d.from_funnel, val: d => d.leads,
+  valText: d => `${d.leads} · ${ebShort(d.potential)}`, tip: d => `${d.from_funnel}: ${d.leads} сделок на ${ebRub(d.potential)}` }));
+
+// stacked revenue
+const REVK = [['real', 'Реальные оплаты', 0], ['retro', 'Задним числом', 1], ['unconfirmed', 'Без подтверждения оплаты', 2]];
+dash.draw('lg-rev', (el) => { el.replaceChildren(...REVK.map(([k, n, i]) => { const s = document.createElement('span'); const b = document.createElement('i'); b.style.background = i === 1 ? 'var(--cds-chart-muted)' : dash.colors[i === 0 ? 0 : 2]; s.append(b, n); return s; })); });
+dash.draw('ch-rev', (el) => {
+  const rows = ok('f_revBySource'); el.replaceChildren(); if (!rows) { el.textContent = '—'; return; }
+  const W = el.clientWidth || 320, rowH = 30;
+  const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Выручка месяца по источникам');
+  const probe = svg.append('g'); const lw = Math.min(W * 0.45, d3.max(rows, r => { const t = probe.append('text').text(r.source); const w = t.node().getComputedTextLength(); t.remove(); return w; }) + 10); probe.remove();
+  const H = rows.length * rowH + 8; svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+  const p2 = svg.append('g'); const vw = d3.max(rows, r => { const t = p2.append('text').text(ebShort(r.total)); const w = t.node().getComputedTextLength(); t.remove(); return w; }) + 14; p2.remove();
+  const x = d3.scaleLinear().domain([0, d3.max(rows, r => r.total)]).range([0, Math.max(10, W - lw - vw)]);
+  const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+  const g = svg.selectAll('g.r').data(rows).join('g').attr('transform', (d, i) => `translate(0,${4 + i * rowH})`);
+  g.append('text').attr('class', 'lbl').attr('x', lw - 8).attr('y', rowH / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text(d => d.source).call(ebFit, lw - 10);
+  REVK.forEach(([k, n, i]) => g.append('rect').attr('x', d => lw + x(REVK.slice(0, i).reduce((s, [kk]) => s + d[kk], 0))).attr('y', 5).attr('height', rowH - 10)
+    .attr('width', d => x(d[k])).style('fill', i === 1 ? 'var(--cds-chart-muted)' : dash.colors[i === 0 ? 0 : 2]));
+  g.append('text').attr('x', d => lw + x(d.total) + 6).attr('y', rowH / 2).attr('dy', '0.35em').text(d => ebShort(d.total));
+  g.append('rect').attr('width', W).attr('height', rowH).style('fill', 'transparent')
+    .on('pointermove', (ev, d) => { const [px, py] = d3.pointer(ev, el); tip.style('display', null).text(`${d.source}: всего ${ebRub(d.total)} · реальные ${ebRub(d.real)} · задним числом ${ebRub(d.retro)} · без подтверждения ${ebRub(d.unconfirmed)}`); const tw = tip.node().offsetWidth; tip.style('left', Math.max(0, Math.min(px + 12, el.clientWidth - tw)) + 'px').style('top', (py + 14) + 'px'); })
+    .on('pointerleave', () => tip.style('display', 'none'));
+});
+
+// weekly stacked columns
+window.ebWeekKeys = (rows) => { const tot = d3.rollup(rows, v => d3.sum(v, r => r.n), r => r.source); const top = [...tot].sort((a, b) => b[1] - a[1]).slice(0, 5).map(d => d[0]); return [...top, 'Остальные']; };
+window.ebWeekColor = (k, keys) => k === 'Остальные' ? 'var(--cds-chart-muted)' : dash.colors[keys.indexOf(k) % dash.colors.length];
+dash.draw('lg-week', (el) => { const rows = ok('f_weekly'); if (!rows) { el.replaceChildren(); return; } const keys = ebWeekKeys(rows);
+  el.replaceChildren(...keys.map(k => { const s = document.createElement('span'); const b = document.createElement('i'); b.style.background = ebWeekColor(k, keys); s.append(b, k); return s; })); });
+dash.draw('ch-week', (el) => {
+  const rows = ok('f_weekly'); el.replaceChildren(); if (!rows) { el.textContent = '—'; return; }
+  const keys = ebWeekKeys(rows); const weeks = [...new Set(rows.map(r => r.week))].sort((a, b) => a.slice(3, 5) + a.slice(0, 2) < b.slice(3, 5) + b.slice(0, 2) ? -1 : 1);
+  const table = weeks.map(w => { const o = { week: w }; keys.forEach(k => o[k] = 0); rows.filter(r => r.week === w).forEach(r => { o[keys.includes(r.source) ? r.source : 'Остальные'] += r.n; }); return o; });
+  const W = el.clientWidth || 320, H = 220, m = { t: 16, r: 8, b: 24, l: 30 };
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Заявки по неделям');
+  const x = d3.scaleBand().domain(weeks).range([m.l, W - m.r]).padding(0.25);
+  const y = d3.scaleLinear().domain([0, d3.max(table, t => d3.sum(keys, k => t[k]))]).nice().range([H - m.b, m.t]);
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r))).call(g => g.select('.domain').remove()).call(g => g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'));
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickSize(0)).call(g => g.select('.domain').style('stroke', 'var(--cds-chart-axis)'));
+  const st = d3.stack().keys(keys)(table);
+  const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+  svg.selectAll('g.s').data(st).join('g').style('fill', s => ebWeekColor(s.key, keys)).selectAll('rect').data(s => s.map(p => ({ p, key: s.key }))).join('rect')
+    .attr('x', d => x(d.p.data.week)).attr('width', x.bandwidth()).attr('y', d => y(d.p[1])).attr('height', d => y(d.p[0]) - y(d.p[1]))
+    .on('pointermove', (ev, d) => { const [px, py] = d3.pointer(ev, el); tip.style('display', null).text(`${d.p.data.week} · ${d.key}: ${d.p[1] - d.p[0]}`); const tw = tip.node().offsetWidth; tip.style('left', Math.max(0, Math.min(px + 12, el.clientWidth - tw)) + 'px').style('top', (py + 14) + 'px'); })
+    .on('pointerleave', () => tip.style('display', 'none'));
+  svg.selectAll('text.tot').data(table).join('text').attr('class', 'tot lbl').attr('x', d => x(d.week) + x.bandwidth() / 2).attr('y', d => y(d3.sum(keys, k => d[k])) - 4).attr('text-anchor', 'middle').text(d => d3.sum(keys, k => d[k]));
+});
+
+// tables
+const cell = (tr, v, cls) => { const td = tr.insertCell(); if (cls) td.className = cls; td.textContent = v; return td; };
+const linkCell = (tr, r) => { const td = tr.insertCell(); const a = document.createElement('a'); if (/^https:\/\//.test(r.url)) { a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; } a.textContent = `${r.client} · ${r.id}`; td.append(a); };
+const dfmt = (s) => s ? s.slice(8, 10) + '.' + s.slice(5, 7) : '';
+dash.draw('tb-src', (tb) => { tb.replaceChildren(); (ok('f_bySource') || []).forEach(r => { const tr = tb.insertRow(); cell(tr, r.source); cell(tr, ebInt(r.leads), 'n'); cell(tr, ebInt(r.potential), 'n'); cell(tr, r.open, 'n'); cell(tr, r.sold, 'n'); cell(tr, ebInt(r.soldSum), 'n'); cell(tr, r.lost, 'n'); cell(tr, r.notclient, 'n'); cell(tr, String(r.conv).replace('.', ',') + '%', 'n'); }); });
+dash.draw('tb-dm', (tb) => { tb.replaceChildren(); (ok('f_dmRows') || []).slice().sort((a, b) => b.amount - a.amount).forEach(r => { const tr = tb.insertRow(); tr.dataset.key = r.id; cell(tr, dfmt(r.created)); linkCell(tr, r); cell(tr, r.from_funnel); cell(tr, r.handed_by); const c = tr.insertCell(); const p = document.createElement('span'); p.className = 'pill'; p.textContent = r.confidence; c.append(p); cell(tr, r.stage); cell(tr, r.manager); cell(tr, ebInt(+r.amount || 0), 'n'); }); });
+dash.draw('tb-man', (tb) => { tb.replaceChildren(); (ok('f_byManager') || []).forEach(r => { const tr = tb.insertRow(); cell(tr, r.manager); cell(tr, r.leads, 'n'); cell(tr, r.open, 'n'); cell(tr, ebInt(r.openSum), 'n'); cell(tr, r.sold, 'n'); cell(tr, ebInt(r.soldSum), 'n'); cell(tr, r.lost, 'n'); }); });
+dash.draw('sel-src', (sel) => { const rows = ok('f_month') || []; const srcs = [...new Set(rows.map(r => r.source))].sort((a, b) => ebSrcOrder.indexOf(a) - ebSrcOrder.indexOf(b));
+  sel.replaceChildren(new Option('Все источники', ''), ...srcs.map(s => new Option(s, s))); sel.value = window.ebSel || ''; sel.onchange = () => { window.ebSel = sel.value; dash.draw('tb-all'); }; });
+dash.draw('tb-all', (tb) => { tb.replaceChildren(); (ok('f_month') || []).filter(r => !window.ebSel || r.source === window.ebSel).slice().reverse().forEach(r => { const tr = tb.insertRow(); tr.dataset.key = r.id; cell(tr, dfmt(r.created)); linkCell(tr, r); cell(tr, r.source); cell(tr, r.stage); cell(tr, r.manager); cell(tr, ebInt(+r.amount || 0), 'n'); }); });
+</script>
+<script>
+{
+  const num = (v) => +String(v ?? '') || 0;
+  const daysIn = (m) => { const [y, mm] = m.split('-').map(Number); return new Date(Date.UTC(y, mm, 0)).getUTCDate(); };
+  const monthsOf = (leads) => [...new Set(leads.map((r) => r.month))].sort();
+  const pick = (leads) => { const a = monthsOf(leads), p = dash.params().mI; return a.includes(p) ? p : a[a.length - 1]; };
+  const calcMonth = (m, leads, cp, reels, acc, costs, stamp) => {
+    const L = leads.filter((r) => r.month === m && r.type !== 'Тест'), e = L.filter((r) => r.line === 'ЭБ'), d = L.filter((r) => r.line === 'ДМ');
+    const z = e.filter((r) => r.type === 'Заявка'), T = (t) => e.filter((r) => r.type === t).length, lv = (n) => z.filter((r) => num(r.level) >= n).length;
+    const s = (rows, f) => rows.reduce((t, r) => t + num(r[f]), 0), R = reels.filter((r) => r.month === m), c = cp.filter((r) => r.date.slice(0, 7) === m);
+    const now = String((stamp[0] || {}).updated_at || ''), part = now.slice(0, 7) === m ? num(now.slice(8, 10)) / daysIn(m) : 1;
+    const cr = costs.find((r) => r.month === m), cost = cr ? Math.round(num(cr.amount) * part) : null;
+    const A = acc.filter((r) => r.date.slice(0, 7) <= m), a1 = A.filter((r) => r.date.slice(0, 7) === m).pop(), a0 = a1 ? A[A.indexOf(a1) - 1] : null;
+    const pe = e.filter((r) => num(r.paid_amount) > 0), pd = d.filter((r) => num(r.paid_amount) > 0);
+    return {month: m, deals: e.length, people: new Set(e.map((r) => r.contact || r.deal)).size, leads: z.length, retail: T('Розница 1–2 шт'), nodetail: T('Без подробностей'),
+      undelivered: e.filter((r) => r.type === 'Без подробностей' && r.undelivered === '1').length, lead_share: e.length ? Math.round(z.length / e.length * 100) : null,
+      phone: s(z, 'phone'), l1: lv(1), l2: lv(2), l3: lv(3), paid_n: pe.length, paid_sum: s(pe, 'paid_amount'), cp: s(c, 'clients'),
+      reels: R.length, views: s(R, 'views'), vpr: R.length ? Math.round(s(R, 'views') / R.length) : null, likes: s(R, 'likes'), comments: s(R, 'comments'),
+      cost, cpl: cost != null && z.length ? Math.round(cost / z.length) : null, dm_deals: d.length, dm_leads: d.filter((r) => r.type === 'Заявка').length, dm_paid_sum: s(pd, 'paid_amount'),
+      followers: a1 ? num(a1.followers) : null, fol_change: a1 && a0 ? num(a1.followers) - num(a0.followers) : null};
+  };
+  const IN = ['ig_leads', 'ig_chatplace', 'ig_reels', 'ig_account', 'ig_costs', 'stamp'];
+  dash.calc('i_months', {title: 'Instagram: Месяцы с данными', description: 'Месяцы, в которых были обращения из Instagram.', inputs: ['ig_leads'], fn: (leads) => monthsOf(leads).map((month) => ({month}))});
+  dash.calc('i_kpi', {title: 'Instagram: Итоги выбранного месяца', description: 'Обращения, заявки, этапы воронки, ролики и расходы за выбранный месяц. Расходы текущего месяца взяты пропорционально прошедшим дням.', inputs: IN,
+    fn: (leads, cp, reels, acc, costs, stamp) => [calcMonth(pick(leads), leads, cp, reels, acc, costs, stamp)]});
+  dash.calc('i_month_compare', {title: 'Instagram: Месяц к месяцу', description: 'Те же показатели за каждый месяц.', inputs: IN,
+    fn: (leads, cp, reels, acc, costs, stamp) => monthsOf(leads).reverse().map((m) => calcMonth(m, leads, cp, reels, acc, costs, stamp))});
+  dash.calc('i_funnel', {title: 'Instagram: Воронка заявок месяца', description: 'Сколько заявок месяца дошло до каждого шага и доля от всех заявок.', inputs: IN,
+    fn: (leads, cp, reels, acc, costs, stamp) => { const k = calcMonth(pick(leads), leads, cp, reels, acc, costs, stamp), sh = (n) => k.leads ? Math.round(n / k.leads * 100) : null;
+      const paid = leads.filter((r) => r.month === k.month && r.line === 'ЭБ' && r.type === 'Заявка' && num(r.paid_amount) > 0).length;
+      return [['Все обращения', k.deals, null], ['Настоящие заявки', k.leads], ['Дали телефон', k.phone], ['Менеджер на связи', k.l1], ['Бриф, дизайн или КП', k.l2], ['Счёт выставлен', k.l3], ['Оплатили', paid]].map(([step, n, x]) => ({step, n, share: x === null ? null : sh(n)})); }});
+  dash.calc('i_daily_m', {title: 'Instagram: Обращения по дням', description: 'Обращения @estbrand.ru по дням выбранного месяца: заявки, без подробностей, остальное. Рядом автоответы ChatPlace и вышедшие ролики.', inputs: ['ig_leads', 'ig_chatplace', 'ig_reels', 'stamp'],
+    fn: (leads, cp, reels, stamp) => { const m = pick(leads), now = String((stamp[0] || {}).updated_at || ''), n = now.slice(0, 7) === m ? num(now.slice(8, 10)) : daysIn(m);
+      return Array.from({length: n}, (_, i) => { const date = m + '-' + String(i + 1).padStart(2, '0'), e = leads.filter((r) => r.line === 'ЭБ' && r.type !== 'Тест' && r.created === date);
+        const a = e.filter((r) => r.type === 'Заявка').length, b = e.filter((r) => r.type === 'Без подробностей').length;
+        return {date, leads: a, nodetail: b, other: e.length - a - b, cp: cp.filter((r) => r.date === date).reduce((t, r) => t + num(r.clients), 0), reels: reels.filter((r) => r.published === date).length}; }); }});
+  const slim = (r) => ({deal: r.deal, client: r.client, what: r.what, line: r.line, type: r.type, created: r.created, phone: num(r.phone), stage: r.stage, amount: num(r.amount), manager: r.manager, last_msg: r.last_msg, waiting: num(r.waiting)});
+  dash.calc('i_leads_m', {title: 'Instagram: Заявки месяца', description: 'Заявки и розница выбранного месяца из обоих аккаунтов, свежие сверху.', inputs: ['ig_leads'],
+    fn: (leads) => { const m = pick(leads); return leads.filter((r) => r.month === m && (r.type === 'Заявка' || r.type === 'Розница 1–2 шт')).map(slim).sort((a, b) => b.created.localeCompare(a.created) || b.deal - a.deal); }});
+  dash.calc('i_open_now', {title: 'Instagram: Заявки в работе', description: 'Открытые заявки за все месяцы: сначала те, где последним писал клиент, затем по дате сообщения.', inputs: ['ig_leads'],
+    fn: (leads) => leads.filter((r) => r.open === '1' && (r.type === 'Заявка' || r.type === 'Розница 1–2 шт')).map(slim).sort((a, b) => b.waiting - a.waiting || b.last_msg.localeCompare(a.last_msg))});
+  dash.calc('i_reels_m', {title: 'Instagram: Ролики месяца', description: 'Ролики выбранного месяца по просмотрам и заявки @estbrand.ru за день выхода и два дня после.', inputs: ['ig_leads', 'ig_reels'],
+    fn: (leads, reels) => { const m = pick(leads), z = leads.filter((r) => r.line === 'ЭБ' && r.type === 'Заявка');
+      return reels.filter((r) => r.month === m).map((r) => { const t = Date.parse(r.published); return {code: r.code, title: r.title, published: r.published, views: num(r.views), likes: num(r.likes), comments: num(r.comments),
+        leads3: z.filter((x) => { const d = (Date.parse(x.created) - t) / 864e5; return d >= 0 && d <= 2; }).length}; }).sort((a, b) => b.views - a.views); }});
+}
+</script>
+<script>
+{
+  const MN = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+  const mName = (m) => MN[+m.slice(5, 7) - 1] + ' ' + m.slice(0, 4), dm = (d) => d ? d.slice(8, 10) + '.' + d.slice(5, 7) : '—';
+  const nf = (v) => v == null ? '—' : Number(v).toLocaleString('ru-RU').replace(/\u00a0/g, ' '), rub = (v) => v == null ? '—' : nf(v) + ' ₽', pc = (v) => v == null ? '—' : v + '%';
+  const FMT = {paid_sum: rub, cost: rub, cpl: rub, dm_paid_sum: rub, lead_share: pc, fol_change: (v) => v == null ? '—' : (v > 0 ? '+' : '') + nf(v)};
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  ["deals", "people", "leads", "retail", "nodetail", "undelivered", "phone", "l1", "l3", "paid_n", "paid_sum", "cp", "reels", "views", "vpr", "likes", "comments", "cost", "cpl", "dm_deals", "dm_leads", "dm_paid_sum", "followers", "fol_change", "lead_share"].forEach((f) => dash.draw('i-k-' + f, (e) => { const g = dash.data('i_kpi'); e.textContent = g.status === 'ok' && g.data[0] ? (FMT[f] || nf)(g.data[0][f]) : '—'; }));
+  dash.draw('i-monthSel', (sel) => { const g = dash.data('i_months'), k = dash.data('i_kpi'); if (g.status !== 'ok') return;
+    sel.replaceChildren(...[...g.data].reverse().map((r) => new Option(mName(r.month), r.month)));
+    if (k.status === 'ok' && k.data[0]) sel.value = k.data[0].month; sel.onchange = () => dash.setParams({mI: sel.value}); });
+  dash.draw('i-period', (e) => { const g = dash.data('stamp'), k = dash.data('i_kpi'); if (g.status !== 'ok' || !g.data[0] || k.status !== 'ok') { e.textContent = '—'; return; }
+    const u = g.data[0].updated_at; e.textContent = mName(k.data[0].month) + ' · данные на ' + dm(u) + ' ' + u.slice(11, 16) + ' МСК'; });
+  const body = (name, id, cols, row) => dash.draw('i-' + name, (tb) => { const g = dash.data(id); tb.replaceChildren();
+    const say = (t) => { const tr = el('tr'), td = el('td', 'empty', t); td.colSpan = cols; tr.append(td); tb.append(tr); };
+    if (g.status === 'error') return say('Данные не загрузились.'); if (g.status !== 'ok') return; if (!g.data.length) return say('За этот месяц пусто.');
+    g.data.forEach((r) => tb.append(row(r, g.data))); });
+  const dealCell = (r) => { const td = el('td', 'wr'), a = el('a', null, r.client + ' · ' + r.deal);
+    if (/^\d+$/.test(r.deal)) { a.href = 'https://profitm.bitrix24.ru/crm/deal/details/' + r.deal + '/'; a.target = '_blank'; a.rel = 'noopener'; }
+    td.append(a); td.append(el('span', 'sub', (r.what || '') + (r.line === 'ДМ' ? ' · из Instagram ДМ' : '') + (r.type !== 'Заявка' ? ' · розница' : ''))); return td; };
+  body('funnelRows', 'i_funnel', 4, (r, all) => { const tr = el('tr'); tr.dataset.key = encodeURIComponent(r.step); const td = el('td', 'fb l'), b = el('span', 'fbar');
+    b.style.width = (all[0].n ? r.n / all[0].n * 100 : 0) + '%'; b.style.background = r.step === 'Все обращения' ? 'var(--cds-chart-muted)' : dash.colors[0]; if (r.n) td.append(b);
+    tr.append(el('td', null, r.step), el('td', null, nf(r.n)), el('td', null, pc(r.share)), td); return tr; });
+  body('workRows', 'i_open_now', 5, (r) => { const tr = el('tr'); tr.dataset.key = r.deal; const last = el('td', null, dm(r.last_msg)); if (r.waiting) { last.append(' '); last.append(el('span', 'chip', 'ждёт ответа')); }
+    tr.append(dealCell(r), el('td', 'l', r.stage), el('td', null, r.amount ? rub(r.amount) : '—'), el('td', null, r.manager), last); return tr; });
+  body('leadRows', 'i_leads_m', 6, (r) => { const tr = el('tr'); tr.dataset.key = r.deal;
+    tr.append(dealCell(r), el('td', null, dm(r.created)), el('td', null, r.phone ? 'да' : 'нет'), el('td', 'l', r.stage), el('td', null, r.amount ? rub(r.amount) : '—'), el('td', null, r.manager)); return tr; });
+  body('cmpRows', 'i_month_compare', 13, (r) => { const tr = el('tr'), k = dash.data('i_kpi'); tr.dataset.key = r.month; if (k.status === 'ok' && k.data[0].month === r.month) tr.className = 'cur';
+    tr.append(el('td', null, mName(r.month)), ...['reels', 'views', 'cp', 'deals', 'leads', 'lead_share', 'phone', 'l1', 'l2', 'l3', 'paid_n', 'cpl'].map((f) => el('td', null, (FMT[f] || nf)(r[f])))); return tr; });
+  body('reelRows', 'i_reels_m', 6, (r) => { const tr = el('tr'); tr.dataset.key = encodeURIComponent(r.code); const td = el('td', 'wr'), a = el('a', null, r.title);
+    if (/^[\w-]+$/.test(r.code)) { a.href = 'https://www.instagram.com/reel/' + r.code + '/'; a.target = '_blank'; a.rel = 'noopener'; } td.append(a);
+    tr.append(td, el('td', null, dm(r.published)), ...['views', 'likes', 'comments', 'leads3'].map((f) => el('td', null, nf(r[f])))); return tr; });
+  const S = [['leads', 'Заявки', () => dash.colors[0]], ['nodetail', 'Без подробностей', () => dash.colors[1]], ['other', 'Реакции и прочее', () => 'var(--cds-chart-muted)']];
+  dash.draw('i-keyDaily', (e) => e.replaceChildren(...S.map(([, n, c]) => { const s = el('span'), i = el('i'); i.style.background = c(); s.append(i, n); return s; })));
+  dash.draw('i-dDaily', (box) => { const g = dash.data('i_daily_m'); box.replaceChildren(); if (g.status === 'error') { box.textContent = 'Данные не загрузились.'; return; } if (g.status !== 'ok' || !g.data.length) return;
+    const D = g.data, W = box.clientWidth, H = 230, L = 26, B = 22, T = 10, mx = Math.max(4, d3.max(D, (d) => d.leads + d.nodetail + d.other));
+    const x = d3.scaleBand(D.map((d) => d.date), [L, W]).padding(0.25), y = d3.scaleLinear([0, mx], [H - B, T]);
+    const svg = d3.select(box).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Обращения по дням: заявки, без подробностей и прочее');
+    y.ticks(4).filter(Number.isInteger).forEach((t) => { svg.append('line').attr('x1', L).attr('x2', W).attr('y1', y(t)).attr('y2', y(t)).style('stroke', 'var(--cds-chart-grid)'); svg.append('text').attr('x', L - 6).attr('y', y(t) + 4).attr('text-anchor', 'end').text(t); });
+    const step = Math.ceil(D.length / Math.max(4, Math.floor(W / 44)));
+    const tip = d3.select(box).append('div').attr('class', 'tip').style('display', 'none');
+    D.forEach((d, i) => { let a = 0; S.forEach(([f, , c]) => { if (d[f]) svg.append('rect').attr('x', x(d.date)).attr('width', x.bandwidth()).attr('y', y(a + d[f])).attr('height', y(a) - y(a + d[f])).style('fill', c()); a += d[f]; });
+      if (i % step === 0) svg.append('text').attr('x', x(d.date) + x.bandwidth() / 2).attr('y', H - 6).attr('text-anchor', 'middle').text(+d.date.slice(8));
+      svg.append('rect').attr('x', x(d.date) - x.step() * 0.125).attr('width', x.step()).attr('y', T).attr('height', H - B - T).style('fill', 'transparent').on('pointerenter pointerdown', () => {
+        tip.style('display', null).text(dm(d.date) + ': заявок ' + d.leads + ', без подробностей ' + d.nodetail + ', прочее ' + d.other + '. Автоответов ' + d.cp + ', роликов вышло ' + d.reels);
+        const w = tip.node().offsetWidth; tip.style('left', Math.max(0, Math.min(W - w, x(d.date) - w / 2)) + 'px').style('top', '0px'); }).on('pointerleave', () => tip.style('display', 'none')); }); });
+}
+</script>
+<script>
+{
+  const num = (v) => +String(v ?? '') || 0;
+  const daysIn = (m) => { const [y, mm] = m.split('-').map(Number); return new Date(Date.UTC(y, mm, 0)).getUTCDate(); };
+  const monthsOf = (leads, stats) => [...new Set([...leads.map((r) => r.month), ...stats.map((r) => r.date.slice(0, 7))])].sort();
+  const pick = (leads, stats) => { const a = monthsOf(leads, stats), p = dash.params().mA; return a.includes(p) ? p : a[a.length - 1]; };
+  const calcMonth = (m, leads, stats, spend) => {
+    const e = leads.filter((r) => r.month === m && r.type !== 'Тест'), z = e.filter((r) => r.type === 'Заявка'), T = (t) => e.filter((r) => r.type === t).length, F = (l) => e.filter((r) => r.line === l).length;
+    const lv = (n) => z.filter((r) => num(r.level) >= n).length, s = (rows, f) => rows.reduce((t, r) => t + num(r[f]), 0);
+    const A = stats.filter((r) => r.date.slice(0, 7) === m), P = spend.filter((r) => r.date.slice(0, 7) === m), pe = e.filter((r) => num(r.paid_amount) > 0);
+    const placement = P.length ? s(P, 'placement') : null, promotion = P.length ? s(P, 'promotion') : null, cost = P.length ? placement + promotion : null;
+    const views = A.length ? s(A, 'views') : null, contacts = A.length ? s(A, 'contacts') : null, zd = z.filter((r) => r.line === 'Аккаунт ДМ').length;
+    return {month: m, deals: e.length, from_dm: F('Аккаунт ДМ'), from_eb: F('Профиль ЭБ'), from_tg: F('Telegram или MAX'), leads: z.length, lead_share: e.length ? Math.round(z.length / e.length * 100) : null,
+      retail: T('Розница 1–2 шт'), nodetail: T('Без подробностей'), phone: s(e, 'phone'), phone_leads: s(z, 'phone'), l1: lv(1), l2: lv(2), l3: lv(3), paid_n: pe.length, paid_sum: s(pe, 'paid_amount'), zero: s(e, 'zero_won'),
+      views, contacts, favorites: A.length ? s(A, 'favorites') : null, conv: views ? Math.round(contacts / views * 1000) / 10 : null, placement, promotion, cost,
+      cpl: cost != null && zd ? Math.round(cost / zd) : null, cpc: cost != null && contacts ? Math.round(cost / contacts) : null};
+  };
+  const IN = ['av_leads', 'av_stats', 'av_spend'];
+  dash.calc('a_months', {title: 'Авито: месяцы с данными', description: 'Месяцы, в которых были обращения или просмотры.', inputs: ['av_leads', 'av_stats'], fn: (leads, stats) => monthsOf(leads, stats).map((month) => ({month}))});
+  dash.calc('a_kpi', {title: 'Авито: итоги месяца', description: 'Обращения, заявки, этапы воронки, просмотры, контакты и расходы за выбранный месяц.', inputs: IN,
+    fn: (leads, stats, spend) => [calcMonth(pick(leads, stats), leads, stats, spend)]});
+  dash.calc('a_compare', {title: 'Авито: месяц к месяцу', description: 'Те же показатели за каждый месяц.', inputs: IN,
+    fn: (leads, stats, spend) => monthsOf(leads, stats).reverse().map((m) => calcMonth(m, leads, stats, spend))});
+  dash.calc('a_funnel', {title: 'Авито: воронка заявок месяца', description: 'Сколько заявок месяца дошло до каждого шага и доля от всех заявок.', inputs: IN,
+    fn: (leads, stats, spend) => { const k = calcMonth(pick(leads, stats), leads, stats, spend), sh = (n) => k.leads ? Math.round(n / k.leads * 100) : null;
+      const paid = leads.filter((r) => r.month === k.month && r.type === 'Заявка' && num(r.paid_amount) > 0).length;
+      return [['Все обращения', k.deals, null], ['Настоящие заявки', k.leads], ['Дали телефон', k.phone_leads], ['Менеджер на связи', k.l1], ['Бриф, дизайн или КП', k.l2], ['Счёт выставлен', k.l3], ['Оплатили', paid]].map(([step, n, x]) => ({step, n, share: x === null ? null : sh(n)})); }});
+  dash.calc('a_daily', {title: 'Авито: по дням', description: 'Обращения в воронке 50, просмотры и контакты объявлений по дням выбранного месяца.', inputs: ['av_leads', 'av_stats', 'stamp'],
+    fn: (leads, stats, stamp) => { const m = pick(leads, stats), now = String((stamp[0] || {}).updated_at || ''), n = now.slice(0, 7) === m ? num(now.slice(8, 10)) : daysIn(m);
+      return Array.from({length: n}, (_, i) => { const date = m + '-' + String(i + 1).padStart(2, '0'), e = leads.filter((r) => r.type !== 'Тест' && r.created === date), v = stats.filter((r) => r.date === date);
+        const a = e.filter((r) => r.type === 'Заявка').length, b = e.filter((r) => r.type === 'Без подробностей').length;
+        return {date, leads: a, nodetail: b, other: e.length - a - b, views: v.reduce((t, r) => t + num(r.views), 0), contacts: v.reduce((t, r) => t + num(r.contacts), 0)}; }); }});
+  const slim = (r) => ({deal: r.deal, client: r.client, what: r.what, line: r.line, type: r.type, created: r.created, phone: num(r.phone), stage: r.stage, amount: num(r.amount), manager: r.manager, last_msg: r.last_msg, waiting: num(r.waiting)});
+  dash.calc('a_leads', {title: 'Авито: обращения месяца', description: 'Все обращения выбранного месяца, свежие сверху.', inputs: ['av_leads', 'av_stats'],
+    fn: (leads, stats) => { const m = pick(leads, stats); return leads.filter((r) => r.month === m && r.type !== 'Тест').map(slim).sort((a, b) => b.created.localeCompare(a.created) || b.deal - a.deal); }});
+  dash.calc('a_open', {title: 'Авито: заявки в работе', description: 'Открытые заявки за все месяцы: сначала те, где последним писал клиент.', inputs: ['av_leads'],
+    fn: (leads) => leads.filter((r) => r.open === '1' && (r.type === 'Заявка' || r.type === 'Розница 1–2 шт')).map(slim).sort((a, b) => b.waiting - a.waiting || b.last_msg.localeCompare(a.last_msg))});
+  dash.calc('a_ads', {title: 'Авито: объявления месяца', description: 'Просмотры, контакты и избранное каждого объявления за выбранный месяц.', inputs: ['av_ads', 'av_stats', 'av_leads'],
+    fn: (ads, stats, leads) => { const m = pick(leads, stats); return ads.map((a) => { const v = stats.filter((r) => r.item === a.item && r.date.slice(0, 7) === m), s = (f) => v.reduce((t, r) => t + num(r[f]), 0);
+      return {item: a.item, title: a.title, url: a.url, published: a.published, n: v.length, views: s('views'), contacts: s('contacts'), favorites: s('favorites'), conv: s('views') ? Math.round(s('contacts') / s('views') * 1000) / 10 : null}; }).filter((r) => r.n).sort((a, b) => b.views - a.views); }});
+}
+</script>
+<script>
+{
+  const MN = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+  const mName = (m) => MN[+m.slice(5, 7) - 1] + ' ' + m.slice(0, 4), dm = (d) => d ? d.slice(8, 10) + '.' + d.slice(5, 7) : '—';
+  const nf = (v) => v == null ? '—' : Number(v).toLocaleString('ru-RU').replace(/\u00a0/g, ' '), rub = (v) => v == null ? '—' : nf(v) + ' ₽', pc = (v) => v == null ? '—' : String(v).replace('.', ',') + '%';
+  const FMT = {paid_sum: rub, cost: rub, cpl: rub, cpc: rub, placement: rub, promotion: rub, lead_share: pc, conv: pc};
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  ['deals', 'from_dm', 'from_eb', 'from_tg', 'leads', 'lead_share', 'retail', 'nodetail', 'phone', 'l1', 'l3', 'paid_n', 'paid_sum', 'zero', 'cpl', 'views', 'favorites', 'contacts', 'conv', 'cost', 'placement', 'promotion', 'cpc'].forEach((f) => dash.draw('a-k-' + f, (e) => { const g = dash.data('a_kpi'); e.textContent = g.status === 'ok' && g.data[0] ? (FMT[f] || nf)(g.data[0][f]) : '—'; }));
+  dash.draw('a-monthSel', (sel) => { const g = dash.data('a_months'), k = dash.data('a_kpi'); if (g.status !== 'ok') return;
+    sel.replaceChildren(...[...g.data].reverse().map((r) => new Option(mName(r.month), r.month)));
+    if (k.status === 'ok' && k.data[0]) sel.value = k.data[0].month; sel.onchange = () => dash.setParams({mA: sel.value}); });
+  dash.draw('a-period', (e) => { const g = dash.data('stamp'), k = dash.data('a_kpi'); if (g.status !== 'ok' || !g.data[0] || k.status !== 'ok') { e.textContent = '—'; return; }
+    const u = g.data[0].updated_at; e.textContent = mName(k.data[0].month) + ' · данные на ' + dm(u) + ' ' + u.slice(11, 16) + ' МСК'; });
+  const body = (name, id, cols, row) => dash.draw('a-' + name, (tb) => { const g = dash.data(id); tb.replaceChildren();
+    const say = (t) => { const tr = el('tr'), td = el('td', 'empty', t); td.colSpan = cols; tr.append(td); tb.append(tr); };
+    if (g.status === 'error') return say('Данные не загрузились.'); if (g.status !== 'ok') return; if (!g.data.length) return say('За этот месяц пусто.');
+    g.data.forEach((r) => tb.append(row(r, g.data))); });
+  const dealCell = (r) => { const td = el('td', 'wr'), a = el('a', null, r.client + ' · ' + r.deal);
+    if (/^\d+$/.test(r.deal)) { a.href = 'https://profitm.bitrix24.ru/crm/deal/details/' + r.deal + '/'; a.target = '_blank'; a.rel = 'noopener'; }
+    td.append(a, el('span', 'sub', [r.what, r.line].filter(Boolean).join(' · '))); return td; };
+  body('funnelRows', 'a_funnel', 4, (r, all) => { const tr = el('tr'); tr.dataset.key = encodeURIComponent(r.step); const td = el('td', 'fb l'), b = el('span', 'fbar');
+    b.style.width = (all[0].n ? r.n / all[0].n * 100 : 0) + '%'; b.style.background = r.step === 'Все обращения' ? 'var(--cds-chart-muted)' : dash.colors[0]; if (r.n) td.append(b);
+    tr.append(el('td', null, r.step), el('td', null, nf(r.n)), el('td', null, pc(r.share)), td); return tr; });
+  body('workRows', 'a_open', 5, (r) => { const tr = el('tr'); tr.dataset.key = r.deal; const last = el('td', null, dm(r.last_msg)); if (r.waiting) last.append(' ', el('span', 'chip', 'ждёт ответа'));
+    tr.append(dealCell(r), el('td', 'l', r.stage), el('td', null, r.amount ? rub(r.amount) : '—'), el('td', null, r.manager), last); return tr; });
+  body('leadRows', 'a_leads', 7, (r) => { const tr = el('tr'); tr.dataset.key = r.deal;
+    tr.append(dealCell(r), el('td', 'l', r.type), el('td', null, dm(r.created)), el('td', null, r.phone ? 'да' : 'нет'), el('td', 'l', r.stage), el('td', null, r.amount ? rub(r.amount) : '—'), el('td', null, r.manager)); return tr; });
+  body('cmpRows', 'a_compare', 13, (r) => { const tr = el('tr'), k = dash.data('a_kpi'); tr.dataset.key = r.month; if (k.status === 'ok' && k.data[0].month === r.month) tr.className = 'cur';
+    tr.append(el('td', null, mName(r.month)), ...['views', 'contacts', 'cost', 'deals', 'leads', 'lead_share', 'phone', 'l1', 'l2', 'l3', 'paid_n', 'cpl'].map((f) => el('td', null, (FMT[f] || nf)(r[f])))); return tr; });
+  body('adRows', 'a_ads', 6, (r) => { const tr = el('tr'); tr.dataset.key = r.item; const td = el('td', 'wr'), a = el('a', null, r.title); if (/^https:\/\//.test(r.url)) { a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; } td.append(a);
+    tr.append(td, el('td', null, dm(r.published)), el('td', null, nf(r.views)), el('td', null, nf(r.contacts)), el('td', null, nf(r.favorites)), el('td', null, pc(r.conv))); return tr; });
+  const S = [['leads', 'Заявки', () => dash.colors[0]], ['nodetail', 'Без подробностей', () => dash.colors[1]], ['other', 'Розница и прочее', () => 'var(--cds-chart-muted)']];
+  const V = [['views', 'Просмотры', () => 'var(--cds-chart-muted)'], ['contacts', 'Контакты', () => dash.colors[0]]];
+  const key = (name, L) => dash.draw(name, (e) => e.replaceChildren(...L.map(([, n, c]) => { const s = el('span'), i = el('i'); i.style.background = c(); s.append(i, n); return s; })));
+  key('a-keyDaily', S); key('a-keyViews', V);
+  const bars = (name, L, stack, label, tipText) => dash.draw(name, (box) => { const g = dash.data('a_daily'); box.replaceChildren(); if (g.status === 'error') { box.textContent = 'Данные не загрузились.'; return; } if (g.status !== 'ok' || !g.data.length) return;
+    const D = g.data, W = box.clientWidth, H = 230, l = 26, B = 22, T = 10, mx = Math.max(4, d3.max(D, (d) => stack ? d3.sum(L, ([f]) => d[f]) : d3.max(L, ([f]) => d[f])));
+    const x = d3.scaleBand(D.map((d) => d.date), [l, W]).padding(0.25), y = d3.scaleLinear([0, mx], [H - B, T]);
+    const svg = d3.select(box).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', label);
+    y.ticks(4).filter(Number.isInteger).forEach((t) => { svg.append('line').attr('x1', l).attr('x2', W).attr('y1', y(t)).attr('y2', y(t)).style('stroke', 'var(--cds-chart-grid)'); svg.append('text').attr('x', l - 6).attr('y', y(t) + 4).attr('text-anchor', 'end').text(t); });
+    const step = Math.ceil(D.length / Math.max(4, Math.floor(W / 44))), tip = d3.select(box).append('div').attr('class', 'tip').style('display', 'none');
+    D.forEach((d, i) => { let a = 0; L.forEach(([f, , c]) => { if (d[f]) svg.append('rect').attr('x', x(d.date)).attr('width', x.bandwidth()).attr('y', y(a + d[f])).attr('height', y(a) - y(a + d[f])).style('fill', c()); if (stack) a += d[f]; });
+      if (i % step === 0) svg.append('text').attr('x', x(d.date) + x.bandwidth() / 2).attr('y', H - 6).attr('text-anchor', 'middle').text(+d.date.slice(8));
+      svg.append('rect').attr('x', x(d.date) - x.step() * 0.125).attr('width', x.step()).attr('y', T).attr('height', H - B - T).style('fill', 'transparent').on('pointerenter pointerdown', () => {
+        tip.style('display', null).text(dm(d.date) + ': ' + tipText(d)); const w = tip.node().offsetWidth; tip.style('left', Math.max(0, Math.min(W - w, x(d.date) - w / 2)) + 'px').style('top', '0px'); }).on('pointerleave', () => tip.style('display', 'none')); }); });
+  bars('a-dDaily', S, true, 'Обращения с Авито по дням', (d) => 'заявок ' + d.leads + ', без подробностей ' + d.nodetail + ', прочее ' + d.other);
+  bars('a-dViews', V, false, 'Просмотры и контакты объявлений по дням', (d) => 'просмотров ' + d.views + ', контактов ' + d.contacts);
+}
+</script>
+<script>
+{
+  const btns = [...document.querySelectorAll('.tabs button')], tabs = [...document.querySelectorAll('.eb-tab')];
+  const open = (id, link) => { if (!tabs.some((t) => t.id === id)) return; tabs.forEach((t) => { t.hidden = t.id !== id; }); btns.forEach((b) => { const on = b.dataset.tab === id; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; }); if (link && dash.setLink) dash.setLink(id); };
+  btns.forEach((b, i) => { b.addEventListener('click', () => open(b.dataset.tab, true));
+    b.addEventListener('keydown', (e) => { const n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -1; if (n >= 0 && btns[n]) { btns[n].focus(); open(btns[n].dataset.tab, true); } }); });
+  open(location.hash.slice(1));
+  addEventListener('hashchange', () => open(location.hash.slice(1)));
+}
+</script>
+<script>__start();</script>
+</body>
+</html>

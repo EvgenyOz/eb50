@@ -48,6 +48,7 @@ body{margin:0;background:var(--bgc);color:var(--color-fg);font:16px/1.45 var(--f
 .eb th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
 .eb td { padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
 .eb td.n, .eb th.n { text-align: right; white-space: nowrap; }
+.eb td.nw { white-space: nowrap; }
 .eb .dm-sec { border-left: 3px solid var(--color-warn); padding-left: var(--cds-pad-lg); }
 .eb .pill { display: inline-block; font-size: var(--cds-font-size-caption); padding: 0 6px; border-radius: 999px; border: 1px solid var(--color-border-line); color: var(--color-fg-muted); white-space: nowrap; }
 .eb .bar-row { display: flex; align-items: center; gap: var(--cds-gap-sm); }
@@ -145,12 +146,14 @@ body{margin:0;background:var(--bgc);color:var(--color-fg);font:16px/1.45 var(--f
   <header id="head"><div class="row"><div><h2 class="tabt">Вся воронка 50</h2><p class="period" data-draw="f-period" data-source="stamp">—</p></div><select class="dash-select" data-draw="f-monthSel" data-source="f_months" aria-label="Месяц"></select></div><p class="lead" data-read lang="ru">За месяц в воронку пришло <b data-draw="t-leads" data-source="f_totals" data-field="leads" data-row="0">—</b> заявок с потенциалом <b data-draw="t-pot" data-source="f_totals" data-field="potential" data-row="0">—</b>. Больше всего заявок дал <b data-draw="t-topn" data-source="f_bySource" data-field="source" data-row="0">—</b>, а больше всего потенциальных денег — <b data-draw="t-topsum" data-source="f_bySource" data-field="source">—</b>. Менеджеры ДМ передали в 50-ю <b data-draw="t-dmn" data-source="f_totals" data-field="dmLeads" data-row="0">—</b> сделок на <b data-draw="t-dms" data-source="f_totals" data-field="dmPotential" data-row="0">—</b>, из них уже оплачено <b data-draw="t-dmsold" data-source="f_totals" data-field="dmSoldSum" data-row="0">—</b>.</p></header>
 
   <section class="tiles" id="kpi">
+    <h2 style="grid-column: 1 / -1; margin: 0">Выручка по Битрикс24, воронка 50</h2>
     <div class="card tile" id="kpi-leads" data-embeddable><div class="k">Заявок за месяц</div><div class="v" data-draw="k-leads" data-source="f_totals" data-field="leads" data-row="0">—</div><div class="s">созданы в воронке 50 или переданы в неё</div></div>
     <div class="card tile" id="kpi-pot" data-embeddable><div class="k">Потенциал в заявках</div><div class="v" data-draw="k-pot" data-source="f_totals" data-field="potential" data-row="0">—</div><div class="s">сумма полей «Сумма» сделок</div></div>
     <div class="card tile" id="kpi-sold" data-embeddable><div class="k">Продано из заявок месяца</div><div class="v" data-draw="k-sold" data-source="f_totals" data-field="soldSum" data-row="0">—</div><div class="s"><span data-draw="k-soldn" data-source="f_totals" data-field="sold" data-row="0">—</span> сделок оплачено или закрыто успешно</div></div>
     <div class="card tile accent" id="kpi-dm" data-embeddable><div class="k">Передано из ДМ</div><div class="v" data-draw="k-dm" data-source="f_totals" data-field="dmPotential" data-row="0">—</div><div class="s"><span data-draw="k-dmn" data-source="f_totals" data-field="dmLeads" data-row="0">—</span> сделок, плюс <span data-draw="k-avn" data-source="f_totals" data-field="avitoBot" data-row="0">—</span> с Авито ботом</div></div>
     <div class="card tile" id="kpi-rev" data-embeddable><div class="k">Выручка месяца (по Битриксу)</div><div class="v" data-draw="k-rev" data-source="f_revTotal" data-field="total" data-row="0">—</div><div class="s">из них реальных оплат <span data-draw="k-real" data-source="f_revTotal" data-field="real" data-row="0">—</span></div></div>
   </section>
+
 
   <section class="grid2" id="sources">
     <div class="card" id="src-count" data-embeddable>

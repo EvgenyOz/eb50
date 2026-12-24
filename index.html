@@ -129,10 +129,13 @@ body{margin:0;background:var(--bgc);color:var(--color-fg);font:16px/1.45 var(--f
 .tabs button[aria-selected=true]{background:var(--color-fg);color:var(--color-bg);font-weight:var(--cds-font-weight-medium)}
 .tabs button:focus-visible{outline:2px solid var(--color-fg);outline-offset:-4px}
 .ig .split b,.ig .take b{white-space:nowrap}
+.ig .grp-row td,.ig .scroll table .grp-row td:first-child{background:var(--color-bg);font-weight:var(--cds-font-weight-medium);padding-top:12px;border-bottom:2px solid var(--color-border-line)}
+.ig .grp-row .tot{text-align:right;font-weight:400}
+.ig .grp-row.all td{border-top:2px solid var(--color-fg)}
 .eb .tabt,.ig .tabt{font-family:var(--font-anthropic-serif);font-weight:400;font-size:1.5rem;margin:0;line-height:1.15}
 .eb .period{margin:4px 0 0;color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
 .eb .row{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);align-items:center;justify-content:space-between}
-@media (max-width:640px){.tabs{width:100%}.tabs button{flex:1;padding:10px 6px}.eb .grid2{grid-template-columns:1fr}.eb .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.eb .card{padding:12px}.eb .tile .v{font-size:1.4rem;white-space:normal}.eb .dm-sec{padding-left:10px}}
+@media (max-width:640px){.ig .grp-row .tot{text-align:left}.ig .totw{display:inline-block;white-space:normal;max-width:9.5em}.tabs{width:100%}.tabs button{flex:1;padding:10px 6px}.eb .grid2{grid-template-columns:1fr}.eb .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.eb .card{padding:12px}.eb .tile .v{font-size:1.4rem;white-space:normal}.eb .dm-sec{padding-left:10px}}
 @media print{.eb-tab[hidden]{display:block!important}}
 </style>
 </head>
@@ -311,6 +314,7 @@ body{margin:0;background:var(--bgc);color:var(--color-fg);font:16px/1.45 var(--f
 
 <section class='card' id='i-leads-list'>
 <h2>6. Все заявки месяца и что с ними стало</h2>
+<p class='muted note'>По этапам, от оплаченных к проваленным. У каждого этапа — итого. Сюда входят и заявки из Instagram ДМ, и розница.</p>
 <div class='scroll'><table data-source='i_leads_m' data-row-key='deal'>
 <thead><tr><th data-field='client'>Сделка</th><th data-field='created'>Написал</th><th data-field='phone'>Телефон</th><th class='l' data-field='stage'>Где сейчас</th><th data-field='amount'>Сумма</th><th data-field='manager'>Менеджер</th></tr></thead>
 <tbody data-draw='i-leadRows'></tbody></table></div>
@@ -694,6 +698,11 @@ dash.draw('tb-all', (tb) => { tb.replaceChildren(); (ok('f_month') || []).filter
   const slim = (r) => ({deal: r.deal, client: r.client, what: r.what, line: r.line, type: r.type, created: r.created, phone: num(r.phone), stage: r.stage, amount: num(r.amount), manager: r.manager, last_msg: r.last_msg, waiting: num(r.waiting)});
   dash.calc('i_leads_m', {title: 'Instagram: Заявки месяца', description: 'Заявки и розница выбранного месяца из обоих аккаунтов, свежие сверху.', inputs: ['ig_leads'],
     fn: (leads) => { const m = pick(leads); return leads.filter((r) => r.month === m && (r.type === 'Заявка' || r.type === 'Розница 1–2 шт')).map(slim).sort((a, b) => b.created.localeCompare(a.created) || b.deal - a.deal); }});
+  const ORDER = ['Сделка успешна', 'Постпродажа', 'Сдан тираж', 'Оплата получена', 'Счёт выставлен', 'КП утверждено', 'Дизайн согласован', '3. Бриф заполнен', '1. Связь установлена', '0,3 Тел дали', '0.1 Выслали макет боту', 'Выявить потребность', '0. Заявка получена', '0,5 Не смог связаться', '0,7 Старые на обзвон', 'Передана в другую воронку', 'Розница 1–2 шт', 'Подрядчик', 'Нет активности >60 дней', 'Анализ провала', 'Провалена'];
+  dash.calc('i_groups', {title: 'Instagram: заявки месяца по этапам', description: 'Сколько заявок месяца на каждом этапе и на какую сумму, от оплаченных к проваленным.', inputs: ['i_leads_m'],
+    fn: (rows) => { const rank = (s) => { const i = ORDER.indexOf(s); return i < 0 ? 14.5 : i; };
+      return [...new Set(rows.map((r) => r.stage))].sort((a, b) => rank(a) - rank(b)).map((stage) => { const g = rows.filter((r) => r.stage === stage); return {stage, n: g.length, amount: g.reduce((t, r) => t + r.amount, 0)}; }); }});
+  dash.calc('i_groups_total', {title: 'Instagram: итого заявок месяца', description: 'Все заявки месяца и их сумма.', inputs: ['i_leads_m'], fn: (rows) => [{n: rows.length, amount: rows.reduce((t, r) => t + r.amount, 0)}]});
   dash.calc('i_open_now', {title: 'Instagram: Заявки в работе', description: 'Открытые заявки за все месяцы: сначала те, где последним писал клиент, затем по дате сообщения.', inputs: ['ig_leads'],
     fn: (leads) => leads.filter((r) => r.open === '1' && (r.type === 'Заявка' || r.type === 'Розница 1–2 шт')).map(slim).sort((a, b) => b.waiting - a.waiting || b.last_msg.localeCompare(a.last_msg))});
   dash.calc('i_reels_m', {title: 'Instagram: Ролики месяца', description: 'Ролики выбранного месяца по просмотрам и заявки @estbrand.ru за день выхода и два дня после.', inputs: ['ig_leads', 'ig_reels'],
@@ -727,8 +736,17 @@ dash.draw('tb-all', (tb) => { tb.replaceChildren(); (ok('f_month') || []).filter
     tr.append(el('td', null, r.step), el('td', null, nf(r.n)), el('td', null, pc(r.share)), td); return tr; });
   body('workRows', 'i_open_now', 5, (r) => { const tr = el('tr'); tr.dataset.key = r.deal; const last = el('td', null, dm(r.last_msg)); if (r.waiting) { last.append(' '); last.append(el('span', 'chip', 'ждёт ответа')); }
     tr.append(dealCell(r), el('td', 'l', r.stage), el('td', null, r.amount ? rub(r.amount) : '—'), el('td', null, r.manager), last); return tr; });
-  body('leadRows', 'i_leads_m', 6, (r) => { const tr = el('tr'); tr.dataset.key = r.deal;
-    tr.append(dealCell(r), el('td', null, dm(r.created)), el('td', null, r.phone ? 'да' : 'нет'), el('td', 'l', r.stage), el('td', null, r.amount ? rub(r.amount) : '—'), el('td', null, r.manager)); return tr; });
+  const many = (n) => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? ' заявка' : a > 1 && a < 5 && (b < 12 || b > 14) ? ' заявки' : ' заявок'; };
+  const sumRow = (cls, name, src, where, g) => { const tr = el('tr', cls), h = el('td', 'l', name), t = el('td', 'tot'); t.colSpan = 5;
+    const n = el('b', null, nf(g.n)), a = el('b', null, rub(g.amount)); [[n, 'n'], [a, 'amount']].forEach(([e, f]) => { e.dataset.source = src; e.dataset.field = f; if (where) e.dataset.where = 'stage=' + encodeURIComponent(where); else e.dataset.row = '0'; });
+    const w = el('span', 'totw'); w.append('Итого: ', n, many(g.n) + ' на ', a); t.append(w); tr.append(h, t); return tr; };
+  dash.draw('i-leadRows', (tb) => { const g = dash.data('i_leads_m'), q = dash.data('i_groups'), z = dash.data('i_groups_total'); tb.replaceChildren();
+    const say = (t) => { const tr = el('tr'), td = el('td', 'empty', t); td.colSpan = 6; tr.append(td); tb.append(tr); };
+    if (g.status === 'error') return say('Данные не загрузились.'); if (g.status !== 'ok' || q.status !== 'ok' || z.status !== 'ok') return; if (!g.data.length) return say('За этот месяц пусто.');
+    q.data.forEach((s) => { tb.append(sumRow('grp-row', s.stage, 'i_groups', s.stage, s));
+      g.data.filter((r) => r.stage === s.stage).forEach((r) => { const tr = el('tr'); tr.dataset.key = r.deal;
+        tr.append(dealCell(r), el('td', null, dm(r.created)), el('td', null, r.phone ? 'да' : 'нет'), el('td', 'l', r.stage), el('td', null, r.amount ? rub(r.amount) : '—'), el('td', null, r.manager)); tb.append(tr); }); });
+    tb.append(sumRow('grp-row all', 'Всего за месяц', 'i_groups_total', null, z.data[0])); });
   body('cmpRows', 'i_month_compare', 13, (r) => { const tr = el('tr'), k = dash.data('i_kpi'); tr.dataset.key = r.month; if (k.status === 'ok' && k.data[0].month === r.month) tr.className = 'cur';
     tr.append(el('td', null, mName(r.month)), ...['reels', 'views', 'cp', 'deals', 'leads', 'lead_share', 'phone', 'l1', 'l2', 'l3', 'paid_n', 'cpl'].map((f) => el('td', null, (FMT[f] || nf)(r[f])))); return tr; });
   body('reelRows', 'i_reels_m', 6, (r) => { const tr = el('tr'); tr.dataset.key = encodeURIComponent(r.code); const td = el('td', 'wr'), a = el('a', null, r.title);
